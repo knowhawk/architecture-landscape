@@ -27,6 +27,9 @@ All notable changes to the Architecture Landscape template are documented here. 
 - **Instances updated from 0.6**: the import renames the row A folders of the template (guides and `1 Enterprise`). Rename by hand the folders `A Architecture Meta-Data` you created under your domain, programme and project folders; *Check Views* lists them.
 - Scripts Check Conventions, Register Standards and Relationship Matrix are not in this release.
 
+### Known issues
+- The Archi Validator reports 29 unused relationships: the relationships of guides S2, S4 and P1 removed from their diagrams in 0.6 (rule kept in the guide notes). The warnings are harmless and already appeared in 0.6; to be fixed in 0.8.
+
 ## [0.6] – 2026-11-25
 
 ### Added
