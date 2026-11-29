@@ -16,6 +16,9 @@ var ALChecks = (function () {
     var KNOWN = SINGLE.concat(["State", "Mode", "State Transition", "Standard", "Protocol",
         "Attribute", "Physical Characteristic"]);
 
+    // Grid-row folders renamed by a release of the template (old name -> new name).
+    var LEGACY_ROWS = { "A Architecture Meta-Data": "A Architecture Foundation" };
+
     var genericCache = {};
     function generic(o) {
         if (!(o.id in genericCache)) genericCache[o.id] = AL.isGeneric(o);
@@ -69,7 +72,11 @@ var ALChecks = (function () {
             if (path.length === 1 && v.name === "0 Read Me") return;
             var row = path[path.length - 1];
             var levelName = path.length > 1 ? path[1] : "";
-            if (rows.indexOf(row) < 0) report.error(C, v, "not in a grid-row folder (" + rows.join(", ") + ")");
+            if (rows.indexOf(row) < 0) {
+                if (LEGACY_ROWS[row] && rows.indexOf(LEGACY_ROWS[row]) >= 0)
+                    report.warning(C, v, "folder '" + row + "' was renamed '" + LEGACY_ROWS[row] + "' in template 0.7: rename it");
+                else report.error(C, v, "not in a grid-row folder (" + rows.join(", ") + ")");
+            }
 
             var key = path.join("/") + "/" + v.name;
             if (seen[key]) report.warning(C, v, "another view has the same name in this folder");
@@ -131,6 +138,8 @@ var ALChecks = (function () {
                 if (AL.LIFECYCLE.indexOf(ls[0]) < 0) report.error(C, o, "Lifecycle Status '" + ls[0] + "' is not one of " + AL.LIFECYCLE.join(", "));
                 else if (AL.NEEDS_CHANGE_REF.indexOf(ls[0]) >= 0 && !AL.props(o, "Change Reference").length)
                     report.error(C, o, "Change Reference is required when Lifecycle Status is " + ls[0]);
+                else if (AL.NEEDS_CHANGE_REF.indexOf(ls[0]) < 0 && AL.props(o, "Change Reference").length)
+                    report.warning(C, o, "Change Reference is set on " + ls[0] + " content: remove it once the change is done");
             }
 
             if (isRel) {
@@ -180,6 +189,15 @@ var ALChecks = (function () {
             });
             if (AL.props(o, "Physical Characteristic").length && o.type !== "data-object")
                 report.error(C, o, "Physical Characteristic is set only on a Data Object");
+
+            // Architecture Status (closed list, on an Architecture Work Product only)
+            var as = AL.props(o, "Architecture Status");
+            if (as.length) {
+                if (AL.ARCHITECTURE_STATUS.indexOf(as[0]) < 0)
+                    report.error(C, o, "Architecture Status '" + as[0] + "' is not one of " + AL.ARCHITECTURE_STATUS.join(", "));
+                if (!(o.type === "deliverable" && o.specialization === "Architecture Work Product"))
+                    report.error(C, o, "Architecture Status is set only on an Architecture Work Product (Deliverable specialised)");
+            }
 
             // Readiness Level
             if (AL.props(o, "Readiness Level").length && !(o.type === "implementation-event" && o.specialization === "Milestone"))

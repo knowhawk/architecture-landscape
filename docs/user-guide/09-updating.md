@@ -1,0 +1,61 @@
+# 9. Updating to a new release
+
+New releases of the template improve the Reference Libraries: guides, metamodels, specialisations, viewpoints, concerns, folder documentation and the view **0 Read Me**. This chapter explains how to bring them into your instance without touching your architecture content.
+
+This works only for an instance created from the `.archimate` file of a release ([chapter 3](03-getting-started.md)). A model created from the `.architemplate` has its own identifiers and cannot be updated by import.
+
+## 9.1 Before you start
+
+1. Read the [CHANGELOG](https://github.com/knowhawk/architecture-landscape/blob/main/CHANGELOG.md) of every release between your version (model property `Template Version`) and the new one. Note any change that affects your content: renamed specialisations, new rules, moved guides.
+2. Download `Architecture_Landscape_<version>.archimate` of the new release. Do not open it in Archi: you only need the file.
+3. Make sure `main` of your instance is up to date and that no pull request is waiting.
+
+Update one release at a time, in order. Jumping several releases should work, because the identifiers are stable from one release to the next, but it has not been tested.
+
+## 9.2 Import the new release
+
+1. Create a branch `baseline/template-<version>` from `main` and switch to it ([chapter 7](07-version-control.md)).
+2. Select your instance in the Models Tree, then *File › Import › Another Model…*.
+3. Select `Architecture_Landscape_<version>.archimate`. Archi cannot import an `.architemplate` file.
+4. In the import options:
+   - tick **Update existing objects and folders**;
+   - leave **Update model information and top-level folders** unticked, otherwise the name and the properties of your model are replaced by those of the template.
+5. Run the import.
+
+<!-- screenshot: import options -->
+
+Archi merges the objects by identifier: an object of the release that already exists in your instance is updated, a new one is added, and nothing is duplicated. Guide diagrams are replaced by those of the release, including connections removed or objects moved by the release (checked from 0.5 to 0.6).
+
+## 9.3 Check the result
+
+1. Set the model property `Template Version` to the new version, by hand.
+2. Run the checker, from the folder where you unzipped the scripts and tools:
+   ```
+   python3 tools/compare_ids.py Architecture_Landscape_<version>.archimate <your instance>.archimate
+   ```
+   The last line, *Reference identifiers kept in target*, must be **100 %**. Duplicates of folders with the same name are expected; duplicates of elements, views or specialisations are not (see `tools/README.md`).
+3. Run the Archi Validator and *Check › Run All Checks*. A new release may bring new rules: fix the errors they report in your content, on the same branch or in a following change.
+4. Look at a few guides you use often, and at the view **0 Read Me**.
+
+### Renamed folders
+
+A release may rename folders of the template; the import renames them in the Reference Libraries and in `1 Enterprise`. The grid-row folders you created yourself under your scope folders keep their old name: rename them by hand. *Check Views* reports them with a warning. Template 0.7 renamed `A Architecture Meta-Data` to `A Architecture Foundation`.
+
+## 9.4 Update the scripts
+
+Replace the `scripts` and `tools` folders by those of `Architecture_Landscape_<version>_scripts.zip`, then refresh the *Scripts Manager*. Keep your own adapted scripts in a separate folder ([chapter 8](08-scripts.md)).
+
+## 9.5 Merge
+
+Commit, publish and open a pull request titled `Update the template to <version>`. In the description, list the changes of the CHANGELOG that matter to your content and the result of `compare_ids.py`. Merge, then tag `main` if your organisation treats a template update as a baseline ([chapter 7](07-version-control.md)).
+
+## 9.6 What an update changes, and what it does not
+
+| Changed by the import | Not changed by the import |
+|---|---|
+| Elements, relationships and views of the Reference Libraries | Your architecture content in the Architecture Repositories zone |
+| Specialisations (matched by name) | The name and the properties of your model (option unticked) |
+| Documentation of the template's folders | Your scope folders and your views |
+| The view **0 Read Me** | Your Git history and branches |
+
+Because the import replaces the Reference Libraries, any change you made to them in your instance is lost. This is why they are never modified in an instance ([chapter 2](02-concepts.md)).
