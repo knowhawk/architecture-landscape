@@ -20,6 +20,7 @@ var AL = (function () {
     var STATES = ["As-Is", "Transition", "To-Be"];
     var LIFECYCLE = ["Planned", "In Implementation", "Active", "Phasing Out", "Retired"];
     var NEEDS_CHANGE_REF = ["Planned", "In Implementation", "Phasing Out"];
+    var ARCHITECTURE_STATUS = ["Draft", "For Review", "Approved", "Superseded", "Withdrawn"];
 
     // ---------- Model and folders ----------
 
@@ -273,7 +274,7 @@ var AL = (function () {
 
     return {
         REFLIB: REFLIB, GUIDES: GUIDES, GENERIC: GENERIC, REPOS: REPOS,
-        STATES: STATES, LIFECYCLE: LIFECYCLE, NEEDS_CHANGE_REF: NEEDS_CHANGE_REF,
+        STATES: STATES, LIFECYCLE: LIFECYCLE, NEEDS_CHANGE_REF: NEEDS_CHANGE_REF, ARCHITECTURE_STATUS: ARCHITECTURE_STATUS,
         requireModel: requireModel, folderPath: folderPath, pathOf: pathOf,
         isInReferenceLibraries: isInReferenceLibraries, isGeneric: isGeneric,
         guidesFolder: guidesFolder, viewsRoot: viewsRoot, rows: rows, levels: levels,

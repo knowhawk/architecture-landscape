@@ -2,6 +2,31 @@
 
 All notable changes to the Architecture Landscape template are documented here. Versions follow [Semantic Versioning](https://semver.org/): 0.x releases are initial development; 1.0 will cover the whole NAF grid in scope.
 
+## [0.7] – 2026-11-29
+
+### Added
+- User guide (`docs/user-guide/`): introduction, concepts, getting started, hosting an instance, modelling, properties, version control, scripts, updating to a new release, troubleshooting, and an appendix on the structure of the model. Examples use Example Library Network, a fictitious organisation.
+- Presentations (`docs/presentations/`, PDF): *NAF v4.1 in Architecture Landscape*, *ArchiMate in Architecture Landscape*, *Using Architecture Landscape*.
+- Check Properties: Architecture Status must be one of Draft, For Review, Approved, Superseded, Withdrawn, and is set only on an Architecture Work Product (errors); a Change Reference left on Active or Retired content is reported (warning).
+- Check Views: a grid-row folder still carrying a name changed by a release is reported with its new name (warning), instead of an error.
+- Pull request template: checklist line on Architecture Status.
+
+### Changed
+- Grid row A renamed **A Architecture Foundation**, its name in NAF v4.1 (it was *A Architecture Meta-Data*, an earlier NAF name): folders, folder documentation, View location in the Notes of guides A1 to Ar, property NAF Grid Row, Read Me. The viewpoint A7 keeps its name, *A7 Architecture Metadata*.
+- Read Me, section 5: Change Reference names the change in progress and is removed when the content becomes Active or Retired (the history is in Git); Architecture Status takes one of five values, on an Architecture Work Product only, and is set to Approved in the pull request.
+- Read Me, section 7, and README: S6, L6 and P6 are on hold, as they call for sequence diagrams that Archi does not provide.
+- Guide A5: list of Architecture Status values.
+- README: Documentation section (user guide, presentations), three release files, links to the user guide, issues page, licence of the logo.
+- Template Version 0.7; Read Me title.
+
+### Fixed
+- 0.6 notes below: the description of instances updated from 0.5 said that removed connections may remain; the test showed they are deleted.
+
+### Notes
+- Generated incrementally from 0.6: all identifiers of elements, relationships, views and folders are unchanged (checked with `tools/compare_ids.py`).
+- **Instances updated from 0.6**: the import renames the row A folders of the template (guides and `1 Enterprise`). Rename by hand the folders `A Architecture Meta-Data` you created under your domain, programme and project folders; *Check Views* lists them.
+- Scripts Check Conventions, Register Standards and Relationship Matrix are not in this release.
+
 ## [0.6] – 2026-11-25
 
 ### Added
@@ -20,7 +45,7 @@ All notable changes to the Architecture Landscape template are documented here. 
 
 ### Notes
 - Generated incrementally from 0.5: all identifiers of elements, relationships, views and folders are unchanged; only the 45 diagram connections above are removed.
-- Instances updated from 0.5 by import: check guides S2, S4 and P1; connections removed in 0.6 may remain and can be deleted from the guide views.
+- Instances updated from 0.5 by import (*Update existing objects and folders*): guide diagrams are replaced by those of 0.6, including the removed connections and the move of C1-S1; checked with `tools/compare_ids.py` (100 % of identifiers kept, no duplicate other than same-name folders). (Corrected in 0.7.)
 
 ## [0.5] – 2026-11-23
 

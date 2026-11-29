@@ -4,7 +4,7 @@ An Archi template of an enterprise architecture landscape, inspired by the **NAT
 
 It is an original work: NAF and ArchiMate are its two sources of inspiration, not standards it claims to comply with. Every borrowing is cited (document and section) and every deviation is documented.
 
-> Status: **0.6** (initial development). The NAF grid in scope is complete, the Architecture Repositories zone is documented and jArchi scripts are provided; version 0.7 will add the user documentation. See [CHANGELOG.md](CHANGELOG.md).
+> Status: **0.7** (initial development). The NAF grid in scope is complete, jArchi scripts are provided, and a user guide and three presentations document the template; version 0.8 will publish the documentation as a website. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What it contains
 
@@ -13,44 +13,55 @@ One Archi model, **Architecture Landscape**, organised along the four zones of t
 | NAF zone | In this template |
 |---|---|
 | Workspace | Git working branches |
-| Reference Libraries | Zone of the model: ArchiMate Metamodel (one generic element per type), NAF Metamodel (one element per specialisation), Viewpoints and Concerns, Reference Architectures, NAF Viewpoint Guides |
+| Reference Libraries | Zone of the model: ArchiMate Metamodel (one generic element per type), NAF Metamodel (one element per element specialisation), Viewpoints and Concerns, Reference Architectures, NAF Viewpoint Guides |
 | Architecture Repositories | Zone of the model: the architecture content of the enterprise; approved content is on `main` |
 | Registers | jArchi reports (`scripts/`): viewpoint usage, lifecycle |
 
 - **Specialisations**: NAF concepts are carried by Archi specialisations on the ArchiMate element or relationship whose meaning fits best. A specialisation is set only when it changes the meaning.
-- **NAF Viewpoint Guides**: one guide view per NAF viewpoint, named by its code (C1, A2, P1…), with its purpose, concerns, scope, modelling rules and deviations. Version 0.6 contains the whole grid in scope: rows C, S, L, P and A, with C1-S1, L2-L3 and L4-P4 (44 guides; S6, L6 and P6 are out of scope).
-- **Views**: by architecture level (1 Enterprise, 2 Domain, 3 Programme, 4 Project), then by NAF grid row (C Concepts, S Service Specifications, L Logical Specifications, P Physical Resource Specifications, A Architecture Meta-Data). The template contains documented folders only: you create your views from the guides.
+- **NAF Viewpoint Guides**: one guide view per NAF viewpoint, named by its code (C1, A2, P1…), with its purpose, concerns, scope, modelling rules and deviations. The template contains the whole grid in scope: rows C, S, L, P and A, with C1-S1, L2-L3 and L4-P4 (44 guides; S6, L6 and P6 are on hold).
+- **Views**: by architecture level (1 Enterprise, 2 Domain, 3 Programme, 4 Project), then by NAF grid row (C Concepts, S Service Specifications, L Logical Specifications, P Physical Resource Specifications, A Architecture Foundation). The template contains documented folders only: you create your views from the guides.
 - **jArchi scripts** ([scripts/](scripts/README.md)): create a view from its guide or a domain, programme or project folder; check the rules of the template (metamodel links, views, properties); write the registers.
 - **Tools** ([tools/](tools/README.md)): `compare_ids.py` checks that an instance can be updated from a release.
 
-The view **0 Read Me** inside the model gives the full rules: structure, properties, version control and adaptations of NAF.
+The view **0 Read Me** inside the model gives the rules in short: structure, properties, version control and adaptations of NAF.
+
+## Documentation
+
+- **[User guide](docs/user-guide/index.md)**: concepts, getting started, hosting an instance, modelling, properties, version control, scripts, updating and troubleshooting.
+- **Presentations** (PDF):
+  - [NAF v4.1 in Architecture Landscape](docs/presentations/naf-in-architecture-landscape.pdf): where each notion of NAF lives in the template;
+  - [ArchiMate in Architecture Landscape](docs/presentations/archimate-in-architecture-landscape.pdf): how the template models NAF with ArchiMate 3.2 in Archi;
+  - [Using Architecture Landscape](docs/presentations/using-architecture-landscape.pdf): from a release to an approved baseline, and on to the next release.
 
 ## Getting started
 
-Each release provides two files:
+Each release provides three files:
 
 | File | Use |
 |---|---|
 | `Architecture_Landscape_<version>.archimate` | **Instance kept up to date (recommended).** Open it in Archi (5.11 or later), then *File › Save As* immediately under your own file name. Identifiers are kept, so later releases can be imported. |
 | `Architecture_Landscape_<version>.architemplate` | **Stand-alone model.** *File › New › New Model from Template…* Archi regenerates all identifiers: the model cannot be updated by import later. |
+| `Architecture_Landscape_<version>_scripts.zip` | The jArchi scripts and the tools (MIT licence). |
 
 Then:
 1. Rename the model `<Organization> - Architecture Landscape` and fill in the model properties.
 2. Create one sub-folder per domain, programme or project under the view folders `2 Domain`, `3 Programme` or `4 Project`.
 3. Create each view from its guide in **Views › Reference Libraries › NAF Viewpoint Guides** (copy the guide, or use the jArchi script provided).
 
-To put your instance under version control, share it with coArchi (Archi's collaboration plug-in) in a **private repository of your own organisation**. Do not fork this repository.
+The [user guide](docs/user-guide/03-getting-started.md) walks through these steps.
+
+To put your instance under version control, share it with coArchi (Archi's collaboration plug-in) in a **private repository of your own organisation**. Do not fork this repository. See [Hosting an instance](docs/user-guide/04-hosting-an-instance.md).
 
 ### Updating the Reference Libraries of an instance
 
-On a dedicated branch of your instance: **File › Import › Another Model…** with the `.archimate` of the new release (Archi cannot import an `.architemplate`), option **Update existing objects and folders** only. Then set the model property *Template Version* by hand, run the Validator and merge. This works only for instances created from an `.archimate` file of a release.
+On a dedicated branch of your instance: **File › Import › Another Model…** with the `.archimate` of the new release (Archi cannot import an `.architemplate`), option **Update existing objects and folders** only. Then set the model property *Template Version* by hand, run the Validator and merge. This works only for instances created from an `.archimate` file of a release. Details, including folders renamed by a release, are in [Updating to a new release](docs/user-guide/09-updating.md).
 
 `tools/compare_ids.py` checks that an instance shares the identifiers of a release (see [tools/README.md](tools/README.md)).
 
 ## Adaptations of NAF
 
-- Viewpoints S6, L6 and P6 (sequences) are out of scope.
-- States, modes, transitions, standards, profiles, protocols, readiness levels and architecture status are element properties, not elements.
+- Viewpoints S6, L6 and P6 (sequences) are on hold: they call for sequence diagrams, as drawn by UML or BPMN tools, which Archi does not provide.
+- States, modes, transitions, standards, profiles, protocols, readiness levels and architecture status are element properties, not elements. Architecture Status takes one of five values chosen by the template (NAF gives no list).
 - Architecture versions and baselines are Git commits and tags, not elements.
 - Where NAF turns a relationship into an element (needline, operational flow, resource flow, element correspondence), the template uses an ArchiMate relationship with a specialisation.
 
@@ -74,14 +85,16 @@ The template stays on ArchiMate 3.2. For ArchiMate 4, The Open Group offers a fr
 
 ## Contributing
 
-Changes go through pull requests to `main`, with Archi Validator reporting no warning. See [.github/pull_request_template.md](.github/pull_request_template.md).
+Changes go through pull requests to `main`, with Archi Validator reporting no warning. See [.github/pull_request_template.md](.github/pull_request_template.md). Report problems and suggestions on the [issues page](https://github.com/knowhawk/architecture-landscape/issues); never attach a model that describes your organisation.
 
 ## Licence and trademarks
 
 Architecture Landscape template – Copyright © 2026 Olivier Sabbe.
 
-This template is licensed under the [Creative Commons Attribution 4.0 International](LICENCE) licence (CC BY 4.0).
+This template, its user guide and its presentations are licensed under the [Creative Commons Attribution 4.0 International](LICENCE) licence (CC BY 4.0).
 
 The tools in `tools/` and the jArchi scripts in `scripts/` are licensed under the MIT licence (see the `LICENCE` file in each folder).
 
 NAF concepts remain the property of NATO; the NAF v4.1 documents are cited by reference. ArchiMate® and TOGAF® are registered trademarks of The Open Group. Archi® is a registered trademark of Phillip Beauvoir.
+
+The Knowhawk logo, shown in the presentations, is the property of Olivier Sabbe and is not covered by the CC BY 4.0 licence or the MIT licence.
