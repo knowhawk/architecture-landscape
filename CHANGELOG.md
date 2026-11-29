@@ -24,7 +24,7 @@ All notable changes to the Architecture Landscape template are documented here. 
 
 ### Notes
 - Generated incrementally from 0.6: all identifiers of elements, relationships, views and folders are unchanged (checked with `tools/compare_ids.py`).
-- **Instances updated from 0.6**: the import renames the row A folders of the template (guides and `1 Enterprise`). Rename by hand the folders `A Architecture Meta-Data` you created under your domain, programme and project folders; *Check Views* lists them.
+- **Instances updated from 0.6**: the import renames the row A folders of the template (guides and `1 Enterprise`). Rename by hand the folders `A Architecture Meta-Data` you created under your domain, programme and project folders; *Check Views* reports those that contain views.
 - Scripts Check Conventions, Register Standards and Relationship Matrix are not in this release.
 
 ### Known issues

@@ -39,7 +39,7 @@ Archi merges the objects by identifier: an object of the release that already ex
 
 ### Renamed folders
 
-A release may rename folders of the template; the import renames them in the Reference Libraries and in `1 Enterprise`. The grid-row folders you created yourself under your scope folders keep their old name: rename them by hand. *Check Views* reports them with a warning. Template 0.7 renamed `A Architecture Meta-Data` to `A Architecture Foundation`.
+A release may rename folders of the template; the import renames them in the Reference Libraries and in `1 Enterprise`. The grid-row folders you created yourself under your scope folders keep their old name: rename them by hand. *Check Views* reports, with a warning, those that contain views; check the empty ones yourself. Template 0.7 renamed `A Architecture Meta-Data` to `A Architecture Foundation`.
 
 ## 9.4 Update the scripts
 
