@@ -29,9 +29,9 @@ The view **0 Read Me** inside the model gives the rules in short: structure, pro
 
 - **[User guide](docs/user-guide/index.md)**: concepts, getting started, hosting an instance, modelling, properties, version control, scripts, updating and troubleshooting.
 - **Presentations** (PDF):
-  - [NAF v4.1 in Architecture Landscape](docs/presentations/naf-in-architecture-landscape.pdf): where each notion of NAF lives in the template;
-  - [ArchiMate in Architecture Landscape](docs/presentations/archimate-in-architecture-landscape.pdf): how the template models NAF with ArchiMate 3.2 in Archi;
-  - [Using Architecture Landscape](docs/presentations/using-architecture-landscape.pdf): from a release to an approved baseline, and on to the next release.
+  - [NAF v4.1 in Architecture Landscape](docs/presentations/NAF%20v4.1%20in%20Architecture%20Landscape.pdf): where each notion of NAF lives in the template;
+  - [ArchiMate in Architecture Landscape](docs/presentations/ArchiMate%20in%20Architecture%20Landscape.pdf): how the template models NAF with ArchiMate 3.2 in Archi;
+  - [Using Architecture Landscape](docs/presentations/Using%20Architecture%20Landscape.pdf): from a release to an approved baseline, and on to the next release.
 
 ## Getting started
 

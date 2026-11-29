@@ -24,5 +24,6 @@
 - [ ] No relationship between architecture content and the generic elements of the metamodels.
 - [ ] Views are named `<code> <Subject>` and carry the property NAF Viewpoint (and Architecture State where relevant).
 - [ ] Lifecycle Status and Change Reference are set on planned content (instances).
+- [ ] Architecture Status is set to Approved for the architecture work products approved by this pull request (instances).
 - [ ] Any deviation from NAF is documented in the guide concerned.
 - [ ] CHANGELOG updated (template changes).
