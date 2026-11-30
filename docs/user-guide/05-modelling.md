@@ -39,6 +39,8 @@ The full list of folders is in the [appendix](appendix-structure.md).
 3. If the guide names a specialisation, set it in the *Properties* view, field *Specialization*.
 4. Otherwise, leave the specialisation empty: the element has the default meaning of its type.
 
+Several specialisations share one type: a Capability Group, a Service Group, a Capability Configuration, a Library and a Node are all Groupings. Give them different names, even when they cover the same area: Archi, which compares names within a type, would otherwise report them as possible duplicates. *Example.* `Reader Services` groups the reader capabilities (Capability Group); `Reader Service Offer` groups the reader services (Service Group).
+
 > **Never** create relationships between your elements and the elements of `ArchiMate Metamodel` or `NAF Metamodel`, and never put those generic elements in your views. They document the meaning of the types, they are not architecture content. *Check Metamodel Links* reports any breach.
 
 The Viewpoint and Concern elements of the Reference Libraries are an exception: they are shared references, and your Stakeholders may be associated with them (5.7).

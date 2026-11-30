@@ -60,6 +60,14 @@ Template 0.9 moved the specialisation `Service Group` from Product to Grouping (
 
 Run the Validator and *Run All Checks* again: no unused element or relationship, and no warning on `Service Group`, should remain.
 
+The checks do not see everything a migration leaves behind: an element converted without its specialisation, an old specialisation no element uses any more, an old specialisation sub-folder. Before the pull request, tick this list (it is also in the pull request template):
+
+- [ ] Every element the CHANGELOG asks you to convert is converted, **with** its specialisation set again, and filed by *Tidy Folders*.
+- [ ] The specialisations the release removed are deleted (*Tools › Specializations Manager…*).
+- [ ] The folders the release removed are emptied and deleted.
+- [ ] The objects the release removed from the Reference Libraries are deleted.
+- [ ] Validator and *Run All Checks*: no error, no warning.
+
 ## 9.4 Update the scripts
 
 Replace the `scripts` and `tools` folders by those of `Architecture_Landscape_<version>_scripts.zip`, then refresh the *Scripts Manager*. Keep your own adapted scripts in a separate folder ([chapter 8](08-scripts.md)).
