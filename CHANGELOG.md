@@ -2,14 +2,14 @@
 
 All notable changes to the Architecture Landscape template are documented here. Versions follow [Semantic Versioning](https://semver.org/): 0.x releases are initial development; 1.0 will cover the whole NAF grid in scope.
 
-## [0.9] – Unreleased
+## [0.9] – 2026-11-30
 
 Release candidate. The template was validated by modelling a fictitious example (a network of public libraries) with it: the 20 views recommended by NAF v4.1 for the steps Establish Architecture Landscape (AL) and Architecture Vision (AV), at enterprise level, without changing the template. The changes below come from that validation.
 
 ### Added
 - Script *Create › Tidy Folders*: moves the elements and relationships that Archi creates at the root of their folders into the Architecture Repositories zone (folder of the type or of the specialisation; `Relations / Architecture Repositories`). The C1 message of *Check Conventions* points to it.
 - Sub-folder `Service Groups` in `Other / Architecture Repositories / Groupings`.
-- User guide: section 8.4 *Tidy Folders*; section 9.3 *What a release removes*, with the steps to follow after importing 0.9; concerns of reference and concerns of the enterprise, with an example (5.7); meaning of an element without `Lifecycle Status` (6.3).
+- User guide: section 8.4 *Tidy Folders*; section 9.3 *What a release removes*, with the steps to follow after importing 0.9 and a checklist (also in the pull request template), since the checks cannot see what a migration leaves behind; distinct names for the Groupings of different specialisations (5.3); concerns of reference and concerns of the enterprise, with an example (5.7); meaning of an element without `Lifecycle Status` (6.3).
 
 ### Changed
 - The specialisation `Service Group` is a Grouping instead of a Product, as `Capability Group`: NAF v4.1 ch. 5 defines both concepts alike, and the NAF ArchiMate Implementation Guide gives no reason for the Product (§ 13.2-13.3). New element in `Other / Reference Libraries / NAF Metamodel / Groupings`; guide S1 updated, with the deviation documented in its note; views *S1 Service Taxonomy* and *00 NAF Specialisations* updated.
@@ -18,6 +18,7 @@ Release candidate. The template was validated by modelling a fictitious example 
 - Read Me: an element without `Lifecycle Status` is Active (section 5); reuse the reference Concerns (section 4); run *Tidy Folders* after modelling by hand (section 4); title v0.9.
 - *Check Conventions*: a specialisation is checked with its concept type (C6); articles, conjunctions and prepositions such as *between*, *under*, *over*, *without* may stay in lower case (C5).
 - User guide: applies to 0.9 and later; appendix A (folders of Products and Groupings); 9.6 (specialisations are matched by name and type; removed objects are not removed from an instance).
+- Pull request template: checklist for a template update in an instance.
 - Template Version 0.9.
 
 ### Removed
