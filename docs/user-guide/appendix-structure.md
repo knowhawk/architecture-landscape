@@ -6,7 +6,7 @@ nav_order: 11
 
 # Appendix A. Structure of the model
 
-This appendix lists the folders of the template (version 0.7). Each folder carries a documentation text in the model.
+This appendix lists the folders of the template (version 0.8). Each folder carries a documentation text in the model.
 
 ## A.1 Element folders
 

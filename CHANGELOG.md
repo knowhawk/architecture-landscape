@@ -2,7 +2,7 @@
 
 All notable changes to the Architecture Landscape template are documented here. Versions follow [Semantic Versioning](https://semver.org/): 0.x releases are initial development; 1.0 will cover the whole NAF grid in scope.
 
-## [0.8] – Unreleased
+## [0.8] – 2026-11-30
 
 ### Added
 - Documentation website (GitHub Pages, built by Jekyll from `docs/` with the theme Just the Docs): https://knowhawk.github.io/architecture-landscape/ — home page, user guide with search, presentations.
@@ -15,7 +15,8 @@ All notable changes to the Architecture Landscape template are documented here. 
 - *99 Complete Metamodel* now shows all the relationships between the generic elements, as its documentation says: the 7 Serving relationships between services are added; the reflexive connections of the three services get a visible loop.
 - *Check Views* reports a grid-row folder renamed by a release once per folder, including empty folders (in 0.7, only through the views it contained).
 - Specialisation sub-folders added where a type carries two specialisations, as for the other types: `Business Roles` (Posts, Roles) and `Drivers` (Concerns, Rationales). Enterprise-specific concerns now go to `Motivation / Architecture Repositories / Drivers / Concerns`.
-- User guide: chapter 5 (concerns), chapter 8 (new scripts and messages), appendix A (NAF Metamodel views, new sub-folders).
+- User guide: chapter 5 (concerns), chapter 8 (new scripts and messages), chapter 9 (renamed folders), appendix A (NAF Metamodel views, new sub-folders); it applies to 0.8 and later.
+- View *0 Read Me*: section 2 says that the NAF Metamodel holds one element per element specialisation; section 8 adds *Check › Run All Checks* after an update.
 
 ### Fixed
 - The Archi Validator no longer reports unused relationships (known issue of 0.7).
