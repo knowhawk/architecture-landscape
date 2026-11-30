@@ -4,7 +4,7 @@ An Archi template of an enterprise architecture landscape, inspired by the **NAT
 
 It is an original work: NAF and ArchiMate are its two sources of inspiration, not standards it claims to comply with. Every borrowing is cited (document and section) and every deviation is documented.
 
-> Status: **0.8** (initial development). The NAF grid in scope is complete, jArchi scripts are provided, and a user guide and three presentations document the template, also published as a [website](https://knowhawk.github.io/architecture-landscape/). See [CHANGELOG.md](CHANGELOG.md).
+> Status: **0.9** (release candidate). The NAF grid in scope is complete, jArchi scripts are provided, a user guide and three presentations document the template, also published as a [website](https://knowhawk.github.io/architecture-landscape/), and the steps Establish Architecture Landscape and Architecture Vision have been modelled with it on a fictitious example. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What it contains
 

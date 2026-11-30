@@ -220,8 +220,13 @@ var AL = (function () {
 
     // Words of a name that break Title Case: each word starts with a capital letter, except the small
     // words below when they are not the first word; words starting with a digit or a sign are accepted.
+    // Articles, conjunctions and prepositions kept in lower case inside a name (manual, chapter 8).
     var SMALL_WORDS = ["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "nor",
-        "of", "on", "or", "per", "the", "to", "via", "vs", "with"];
+        "of", "on", "or", "per", "the", "to", "via", "vs", "with",
+        "about", "above", "across", "after", "against", "along", "among", "around", "before", "behind",
+        "below", "beneath", "beside", "between", "beyond", "despite", "during", "except", "inside", "near",
+        "off", "onto", "outside", "over", "past", "since", "through", "toward", "towards", "under", "until",
+        "upon", "within", "without"];
     function titleCaseProblems(name) {
         var words = String(name || "").split(/\s+/).filter(function (w) { return w; });
         return words.filter(function (w, i) {

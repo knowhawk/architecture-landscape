@@ -6,7 +6,7 @@ nav_order: 11
 
 # Appendix A. Structure of the model
 
-This appendix lists the folders of the template (version 0.8). Each folder carries a documentation text in the model.
+This appendix lists the folders of the template (version 0.9). Each folder carries a documentation text in the model.
 
 ## A.1 Element folders
 
@@ -33,12 +33,12 @@ Folders are listed in the order of the model: active structure, behaviour, passi
 | Root folder | Type folders (specialisation sub-folders) |
 |---|---|
 | Strategy | Resources · Capabilities · Value Streams · Courses of Action |
-| Business | Business Actors (Actors, Organizations, Persons) · Business Roles (Posts, Roles) · Business Collaborations · Business Interfaces · Business Processes (Architecture Methodologies, Correspondence Methods, Operational Activities) · Business Functions (Business Operations, Resource Functions) · Business Interactions · Business Events (Logical Events, Resource Events) · Business Services · Business Objects (Achieved Metrics, Architecture Description Elements, Contextual Data, Desired Metrics, Information Objects, Measures, Metadata, Service Function Parameters, Service Operation Parameters) · Contracts · Representations · Products (Architecture Descriptions, Service Groups) |
+| Business | Business Actors (Actors, Organizations, Persons) · Business Roles (Posts, Roles) · Business Collaborations · Business Interfaces · Business Processes (Architecture Methodologies, Correspondence Methods, Operational Activities) · Business Functions (Business Operations, Resource Functions) · Business Interactions · Business Events (Logical Events, Resource Events) · Business Services · Business Objects (Achieved Metrics, Architecture Description Elements, Contextual Data, Desired Metrics, Information Objects, Measures, Metadata, Service Function Parameters, Service Operation Parameters) · Contracts · Representations · Products |
 | Application | Application Components (Applications, Logical Applications) · Application Collaborations · Application Interfaces · Application Functions (Application Operations, Resource Functions) · Application Interactions · Application Processes · Application Events · Application Services · Data Objects |
 | Technology & Physical | Nodes · Devices · System Software · Technology Collaborations · Technology Interfaces · Paths · Communication Networks · Technology Functions (Technology Operations, Resource Functions) · Technology Processes · Technology Interactions · Technology Events · Technology Services · Artifacts · Physical Elements: Equipment, Facilities, Distribution Networks, Materials (Energy, Logical Energy, Logical Materials) |
 | Motivation | Stakeholders · Drivers (Concerns, Rationales) · Assessments · Goals · Outcomes · Principles · Requirements (Assessment Criteria, Effectiveness Criteria, Logical Specifications, Service Policies) · Constraints · Meanings · Values |
 | Implementation & Migration | Work Packages · Implementation Events (Architecture Milestones, Milestones) · Deliverables · Plateaus · Gaps |
-| Other | Locations · Groupings (Capability Configurations, Capability Groups, Libraries, Nodes) |
+| Other | Locations · Groupings (Capability Configurations, Capability Groups, Libraries, Nodes, Service Groups) |
 | Relations | No sub-folder: all your relationships |
 
 Concerns specific to your enterprise are Drivers specialised `Concern`, in `Motivation / Architecture Repositories / Drivers / Concerns`.

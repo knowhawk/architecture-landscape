@@ -47,6 +47,19 @@ Archi merges the objects by identifier: an object of the release that already ex
 
 A release may rename folders of the template; the import renames them in the Reference Libraries and in `1 Enterprise`. The grid-row folders you created yourself under your scope folders keep their old name: rename them by hand. *Check Views* reports each of them with a warning, even when it is empty. Template 0.7 renamed `A Architecture Meta-Data` to `A Architecture Foundation`.
 
+### What a release removes
+
+The import adds and updates; it never deletes. When a release removes or replaces an object of the template, the old object stays in your instance: delete it by hand, as the CHANGELOG of the release says. *Check Conventions* reports your content that still uses a specialisation the template no longer defines for that type.
+
+Template 0.9 moved the specialisation `Service Group` from Product to Grouping (the NAF defines a service group as it defines a capability group). After the import of 0.9:
+
+1. In `Business / Reference Libraries / NAF Metamodel / Products`, delete the element `Service Group` (a Product): the views of the release now use the Grouping `Service Group` of `Other / Reference Libraries / NAF Metamodel / Groupings`. Its relationships are deleted with it.
+2. Convert each of your own service groups (a Product specialised `Service Group`): select it in the Models Tree, right-click › *Set Concept Type* › *Grouping*. Archi replaces it by a Grouping with the same name, documentation and properties, in the same views and with the same relationships (any relationship that would become invalid is turned into an association, after a warning); the specialisation is not kept. Set the specialisation `Service Group` on the new Grouping, then run *Create › Tidy Folders* to file it in `Other / Architecture Repositories / Groupings / Service Groups`.
+3. In *Tools › Specializations Manager…*, delete the specialisation `Service Group` of type *Business Product*: Archi accepts it once no element uses it.
+4. Template 0.9 also removed the sub-folders `Architecture Descriptions` and `Service Groups` of `Business / Architecture Repositories / Products`: move your Architecture Descriptions to `Products`, then delete the empty sub-folders.
+
+Run the Validator and *Run All Checks* again: no unused element or relationship, and no warning on `Service Group`, should remain.
+
 ## 9.4 Update the scripts
 
 Replace the `scripts` and `tools` folders by those of `Architecture_Landscape_<version>_scripts.zip`, then refresh the *Scripts Manager*. Keep your own adapted scripts in a separate folder ([chapter 8](08-scripts.md)).
@@ -60,8 +73,9 @@ Commit, publish and open a pull request titled `Update the template to <version>
 | Changed by the import | Not changed by the import |
 |---|---|
 | Elements, relationships and views of the Reference Libraries | Your architecture content in the Architecture Repositories zone |
-| Specialisations (matched by name) | The name and the properties of your model (option unticked) |
+| Specialisations (matched by name and type) | The name and the properties of your model (option unticked) |
 | Documentation of the template's folders | Your scope folders and your views |
 | The view **0 Read Me** | Your Git history and branches |
+| | Objects that the release removed from the template: delete them by hand (see *What a release removes*) |
 
 Because the import replaces the Reference Libraries, any change you made to them in your instance is lost. This is why they are never modified in an instance ([chapter 2](02-concepts.md)).

@@ -41,6 +41,8 @@ To show a property on a diagram, use a label expression (*Properties* view, tab 
 | `Lifecycle Status` | `Planned`, `In Implementation`, `Active`, `Phasing Out`, `Retired` (one value) | Any element or relationship |
 | `Change Reference` | Identifier of the change request or initiative (one value) | Content whose status is `Planned`, `In Implementation` or `Phasing Out` (required); removed when the content becomes `Active` or `Retired` |
 
+An element or relationship **without** `Lifecycle Status` is `Active`: set the property only where the lifecycle matters to your stakeholders, for example on the applications that a programme replaces.
+
 `Change Reference` names the change **in progress** on the content, not its history: the history is in Git (the commits and pull requests of `main`). When no change is in progress, the property is empty.
 
 The lifecycle follows the approval of changes ([chapter 7](07-version-control.md)):
