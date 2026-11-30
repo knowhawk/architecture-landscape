@@ -1,3 +1,9 @@
+---
+title: "10. Troubleshooting"
+parent: User Guide
+nav_order: 10
+---
+
 # 10. Troubleshooting
 
 ## 10.1 Instance and updates

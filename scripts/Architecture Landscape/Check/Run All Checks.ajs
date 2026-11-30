@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Olivier Sabbe
 // Architecture Landscape - Run All Checks
 //
-// Runs all the checks of the template and prints a summary. Run it before each pull request,
+// Runs the four checks of the template and prints a summary. Run it before each pull request,
 // together with the Archi Validator. Read-only: the model is not modified.
 
 load(__DIR__ + "../../lib/al-common.js");
@@ -13,7 +13,8 @@ console.clear();
 var results = [
     ALChecks.runAndPrint("Check Metamodel Links", ALChecks.metamodelLinks),
     ALChecks.runAndPrint("Check Views", ALChecks.views),
-    ALChecks.runAndPrint("Check Properties", ALChecks.properties)
+    ALChecks.runAndPrint("Check Properties", ALChecks.properties),
+    ALChecks.runAndPrint("Check Conventions", ALChecks.conventions)
 ];
 var errors = 0, warnings = 0;
 console.log("=== Summary ===");

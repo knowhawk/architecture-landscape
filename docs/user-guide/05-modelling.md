@@ -1,3 +1,9 @@
+---
+title: "5. Modelling"
+parent: User Guide
+nav_order: 5
+---
+
 # 5. Modelling
 
 This chapter explains where your content goes, how to create views and how to follow the guides. Property formats are in [chapter 6](06-properties.md).
@@ -91,7 +97,7 @@ A guide draws each pattern once. When a rule names "Business / Application / Tec
 ## 5.7 Motivation: stakeholders and concerns
 
 - A **Stakeholder** (Motivation) is a party with interests in the architecture. A **Business Role** (Business layer) is a responsibility in the operation of the enterprise. They are different perspectives: link them through a **Business Actor** that plays the role and is (or represents) the stakeholder.
-- A **Concern** is a Driver specialised `Concern`. Reuse the Concerns of the Reference Libraries (`Motivation / Reference Libraries / Concerns`) and associate your Stakeholders with them. A concern specific to your enterprise is a new Driver specialised `Concern`, in `Motivation / Architecture Repositories / Drivers`.
+- A **Concern** is a Driver specialised `Concern`. Reuse the Concerns of the Reference Libraries (`Motivation / Reference Libraries / Concerns`) and associate your Stakeholders with them. A concern specific to your enterprise is a new Driver specialised `Concern`, in `Motivation / Architecture Repositories / Drivers / Concerns`.
 - A finding about the current situation is an **Assessment** linked to the Driver it concerns, never a Driver.
 
 ## 5.8 Relationships

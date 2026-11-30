@@ -27,6 +27,7 @@ The view **0 Read Me** inside the model gives the rules in short: structure, pro
 
 ## Documentation
 
+- **Website**: [knowhawk.github.io/architecture-landscape](https://knowhawk.github.io/architecture-landscape/), the user guide and the presentations, with search.
 - **[User guide](docs/user-guide/index.md)**: concepts, getting started, hosting an instance, modelling, properties, version control, scripts, updating and troubleshooting.
 - **Presentations** (PDF):
   - [NAF v4.1 in Architecture Landscape](docs/presentations/NAF%20v4.1%20in%20Architecture%20Landscape.pdf): where each notion of NAF lives in the template;
@@ -97,4 +98,4 @@ The tools in `tools/` and the jArchi scripts in `scripts/` are licensed under th
 
 NAF concepts remain the property of NATO; the NAF v4.1 documents are cited by reference. ArchiMate® and TOGAF® are registered trademarks of The Open Group. Archi® is a registered trademark of Phillip Beauvoir.
 
-The Knowhawk logo, shown in the presentations, is the property of Olivier Sabbe and is not covered by the CC BY 4.0 licence or the MIT licence.
+The Knowhawk logo, shown in the presentations and on the website, is the property of Olivier Sabbe and is not covered by the CC BY 4.0 licence or the MIT licence.

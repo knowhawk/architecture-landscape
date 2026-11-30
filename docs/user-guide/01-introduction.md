@@ -1,3 +1,9 @@
+---
+title: "1. Introduction"
+parent: User Guide
+nav_order: 1
+---
+
 # 1. Introduction
 
 ## 1.1 What the template is

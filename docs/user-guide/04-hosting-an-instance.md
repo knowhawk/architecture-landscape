@@ -1,3 +1,9 @@
+---
+title: "4. Hosting an instance"
+parent: User Guide
+nav_order: 4
+---
+
 # 4. Hosting an instance
 
 An instance holds the architecture of your enterprise. Put it under version control in a Git repository of **your own organisation**, so that approved content, history and reviews are kept in one place.

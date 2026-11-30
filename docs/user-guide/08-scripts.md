@@ -1,3 +1,9 @@
+---
+title: "8. Scripts"
+parent: User Guide
+nav_order: 8
+---
+
 # 8. Scripts
 
 The template comes with jArchi scripts that create views and folders, check the rules of the template and produce registers. [Chapter 3](03-getting-started.md) explains how to install them.
@@ -11,9 +17,12 @@ The template comes with jArchi scripts that create views and folders, check the 
 | Check | Check Metamodel Links | Finds links between your content and the generic elements of the metamodels | No |
 | Check | Check Views | Checks the name, folder and properties of your views | No |
 | Check | Check Properties | Checks the properties of your elements and relationships | No |
-| Check | Run All Checks | Runs the three checks and prints a summary | No |
+| Check | Check Conventions | Checks where your elements are filed, their names and their documentation | No |
+| Check | Run All Checks | Runs the four checks and prints a summary | No |
 | Registers | Register Viewpoint Usage | Lists your views and the viewpoints in use | No |
 | Registers | Register Lifecycle | Lists your content by lifecycle status and change reference | No |
+| Registers | Register Standards | Lists the standards, profiles and protocols of your content | No |
+| Registers | Relationship Matrix | Shows the relationships from the elements of one type to those of another | No |
 
 Before running a script, select your model, or any object of it, in the Models Tree. The scripts read the structure of the template from the model itself (guides, grid-row and level folders): they keep working with later releases without change. If you rename the folders `Reference Libraries` or `NAF Viewpoint Guides`, they stop with a message.
 
@@ -105,6 +114,23 @@ The object is given by its name (or *source -> target* for an unnamed relationsh
 | Architecture Status is set only on an Architecture Work Product | Error | Move it to the work product |
 | Readiness Level is set only on a Milestone | Error | Move it to the Milestone that defines the level |
 
+### Check Conventions
+
+Folders are read from the model: the check follows the folders of your release of the template.
+
+| Message | Level | How to fix |
+|---|---|---|
+| not in the Architecture Repositories zone: move it to '…' | Error | Move the element or relationship from the root folder, where Archi creates it, to the Architecture Repositories zone ([chapter 5](05-modelling.md)) |
+| not in the folder of its type: move it to '…' | Warning | Move the element to the folder of its type |
+| not in the folder of its specialisation: move it to '…' | Warning | Move the element to the sub-folder of its specialisation |
+| has no specialisation but is in the folder '…' of a specialisation | Warning | Set the specialisation, or move the element to the folder of its type |
+| specialisation '…' is not defined by the template | Warning | Use a specialisation of the template; keep your own only if your organisation decided so |
+| name is empty | Error | Name the element or the view |
+| name is not in Title Case ('…') | Warning | Start each word with a capital letter; *a, an, and, as, at, but, by, for, from, in, into, nor, of, on, or, per, the, to, via, vs, with* may stay in lower case except as first word; words starting with a digit or a sign are accepted |
+| element (view, folder) has no documentation | Warning | Add a short documentation text |
+
+Junctions are only checked for their folder. Relationships are not checked for their names: they stay unnamed unless the name adds information. The singular form of names is not checked: review it yourself.
+
 ## 8.5 Registers
 
 Registers are the *Registers* zone of the architecture landscape ([chapter 2](02-concepts.md)). Each register script asks for an output folder and writes two files named with the date of the day:
@@ -113,6 +139,10 @@ Registers are the *Registers* zone of the architecture landscape ([chapter 2](02
 |---|---|---|
 | Register Viewpoint Usage | `viewpoint-usage-<date>.csv`: view, with level, scope, grid row, viewpoint, state, phase, programme | Matrix level and scope × viewpoint, with the number of views per state (A, T, B) |
 | Register Lifecycle | `lifecycle-<date>.csv`: element or relationship with a `Lifecycle Status`, with its change reference, type, specialisation, folder and number of views | Count by status, and portfolio of changes (change reference × status) |
+| Register Standards | `standards-<date>.csv`: object and value of `Standard`, `Standard Group`, `Profile` or `Protocol` (Flow relationships included), with type, specialisation, folder, lifecycle status and number of views | Objects per standard, profile or protocol (viewpoint A8); then, for information only, the Active elements without any standard |
+| Relationship Matrix | `relationship-matrix-<source>-<target>-<date>.csv`: one line per source element, one column per target element, the relationship types in the cells | The same matrix, then the sources and targets without any relationship in it |
+
+*Relationship Matrix* first asks for the source type and the target type (a specialisation counts as a type, for example *Logical Application (Application Component)*), then whether to limit the matrix to the elements shown in the views of one level or scope folder. Relationships are read from source to target only.
 
 The CSV files are UTF-8, comma-separated. If Excel shows a register in a single column (for example with French or Belgian regional settings), open it with *Data › From Text/CSV* instead of a double-click.
 
