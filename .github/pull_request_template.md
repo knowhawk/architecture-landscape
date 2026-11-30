@@ -27,3 +27,10 @@
 - [ ] Architecture Status is set to Approved for the architecture work products approved by this pull request (instances).
 - [ ] Any deviation from NAF is documented in the guide concerned.
 - [ ] CHANGELOG updated (template changes).
+
+### Template update in an instance (`Update the template to <version>`)
+
+- [ ] Imported from `Architecture_Landscape_<version>.archimate`, option "Update existing objects and folders" only; Template Version set by hand.
+- [ ] `tools/compare_ids.py` reports 100 %.
+- [ ] Converted elements carry their specialisation again and are filed (Create > Tidy Folders).
+- [ ] Specialisations, folders and Reference Libraries objects removed by the release are deleted (user guide, section 9.3).
