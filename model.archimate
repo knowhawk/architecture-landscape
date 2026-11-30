@@ -484,12 +484,6 @@ Do not relate architecture content to the generic elements of the ArchiMate Meta
         <documentation>Architecture content: Representation elements. See ArchiMate 3.2 Specification, chapter Business Layer.</documentation>
       </folder>
       <folder name="Products" id="id-054d3c702aaa40c5b4f8d7712cb0eb54">
-        <folder name="Architecture Descriptions" id="id-af7773ff68714f4cb679b5549e2d16a1">
-          <documentation>Architecture content: Product elements with the specialisation shown in the folder name.</documentation>
-        </folder>
-        <folder name="Service Groups" id="id-16981e9a04d44fa48385f888b22e083a">
-          <documentation>Architecture content: Product elements with the specialisation shown in the folder name.</documentation>
-        </folder>
         <documentation>Architecture content: Product elements. See ArchiMate 3.2 Specification, chapter Business Layer.</documentation>
       </folder>
       <documentation>Architecture Repositories zone of the NAF architecture landscape: the architecture content of the enterprise. Approved content is on the main branch. Each element is modelled once, whatever the level or state that uses it.
@@ -8073,7 +8067,6 @@ The Reference Libraries are not modified in an instance. To update them, on a de
   <profile name="Logical Technology" id="id-3935a7d0bb064950831148314536c8e7" conceptType="Node"/>
   <profile name="Enterprise Phase" id="id-126f77b610724f4fb204e375ab2da22a" conceptType="Plateau"/>
   <profile name="Architecture Description" id="id-c759d21bb25846f891139e1bc3165d5f" conceptType="Product"/>
-  <profile name="Service Group" id="id-86a0f3da781d4748a8dcc362e197c69e" conceptType="Product"/>
   <profile name="View" id="id-10a336012c9e41b192844c22e154ee76" conceptType="Representation"/>
   <profile name="Assessment Criteria" id="id-2d422e3c61c5491599b34cd2ccf54bb4" conceptType="Requirement"/>
   <profile name="Effectiveness Criteria" id="id-15dbb879478646d1911814327ce4bbad" conceptType="Requirement"/>
