@@ -9,7 +9,7 @@ permalink: /user-guide/
 
 This guide explains how to use the **Architecture Landscape** template to build and maintain the architecture landscape of an enterprise with [Archi](https://www.archimatetool.com/). It is the detailed reference; the view **0 Read Me** inside the model is the short reminder, and the [README](https://github.com/knowhawk/architecture-landscape#readme) is the entry point of the repository.
 
-The guide applies to template version **0.8** and later.
+The guide applies to template version **0.9** and later.
 
 ## Who should read it
 

@@ -18,6 +18,8 @@ var ALChecks = (function () {
 
     // Grid-row folders renamed by a release of the template (old name -> new name).
     var LEGACY_ROWS = { "A Architecture Meta-Data": "A Architecture Foundation" };
+    var TIDY = " (Create > Tidy Folders moves it)";
+    var SPEC_HINT = " (a release may have changed its type: see the CHANGELOG)";
 
     var genericCache = {};
     function generic(o) {
@@ -33,6 +35,57 @@ var ALChecks = (function () {
         var out = [];
         $(selector).each(function (o) { if (!inRef(o)) out.push(o); });
         return out;
+    }
+
+    // ---------- Placement rules (shared by Check Conventions and Tidy Folders) ----------
+    // Folders are read from the model: no folder name is hard-coded (principle J2).
+    function placement() {
+        function chain(o) {                       // folders containing o, top-level folder first
+            var out = [], p = $(o).parent("folder").first();
+            while (p) { out.unshift(p); p = $(p).parent("folder").first(); }
+            return out;
+        }
+
+        // Specialisations of the template = those used in the Reference Libraries, per concept type.
+        var templateSpecs = {}, specNames = {};
+        $("concept").each(function (o) {
+            if (inRef(o) && o.specialization) { templateSpecs[o.type + "|" + o.specialization] = true; specNames[o.specialization] = true; }
+        });
+        var specKeys = Object.keys(specNames).map(AL.singular);
+
+        // Folders of each Architecture Repositories zone, by root folder name.
+        var zone = {}, zoneRoot = {};
+        $("folder").each(function (f) {
+            if (f.name !== AL.REPOS) return;
+            var ch = chain(f);
+            if (ch.length !== 1) return;
+            var list = [];
+            (function walk(parent, depth) {
+                $(parent).children("folder").each(function (c) { list.push({ folder: c, depth: depth }); walk(c, depth + 1); });
+            })(f, 1);
+            zone[ch[0].name] = list;
+            zoneRoot[ch[0].name] = f;
+        });
+        function typeFolder(rootName, type) {
+            var label = AL.singular(AL.typeLabel(type));
+            var hits = (zone[rootName] || []).filter(function (x) { return AL.singular(x.folder.name) === label; });
+            hits.sort(function (a, b) { return a.depth - b.depth; });
+            return hits.length ? hits[0].folder : null;
+        }
+        function specFolder(tf, spec) {
+            var want = AL.singular(spec);
+            return $(tf).children("folder").filter(function (c) { return AL.singular(c.name) === want; }).first() || null;
+        }
+        // Folder where a concept belongs: specialisation folder, else type folder, else the zone itself.
+        function target(o, rootName) {
+            if (/-relationship$/.test(o.type)) return zoneRoot[rootName] || null;
+            var tf = typeFolder(rootName, o.type);
+            if (!tf) return zoneRoot[rootName] || null;
+            var sf = o.specialization ? specFolder(tf, o.specialization) : null;
+            return sf || tf;
+        }
+        return { chain: chain, typeFolder: typeFolder, specFolder: specFolder, target: target, zoneRoot: zoneRoot,
+                 templateSpecs: templateSpecs, specKeys: specKeys };
     }
 
     // ---------- 3. Metamodel links ----------
@@ -225,39 +278,9 @@ var ALChecks = (function () {
     function conventions(report) {
         var C = "Conventions";
 
-        function chain(o) {                       // folders containing o, top-level folder first
-            var out = [], p = $(o).parent("folder").first();
-            while (p) { out.unshift(p); p = $(p).parent("folder").first(); }
-            return out;
-        }
-
-        // Specialisations of the template = those used in the Reference Libraries.
-        var templateSpecs = {};
-        $("concept").each(function (o) { if (inRef(o) && o.specialization) templateSpecs[o.specialization] = true; });
-        var specKeys = Object.keys(templateSpecs).map(AL.singular);
-
-        // Folders of each Architecture Repositories zone, by root folder name.
-        var zone = {};
-        $("folder").each(function (f) {
-            if (f.name !== AL.REPOS) return;
-            var ch = chain(f);
-            if (ch.length !== 1) return;
-            var list = [];
-            (function walk(parent, depth) {
-                $(parent).children("folder").each(function (c) { list.push({ folder: c, depth: depth }); walk(c, depth + 1); });
-            })(f, 1);
-            zone[ch[0].name] = list;
-        });
-        function typeFolder(rootName, type) {
-            var label = AL.singular(AL.typeLabel(type));
-            var hits = (zone[rootName] || []).filter(function (x) { return AL.singular(x.folder.name) === label; });
-            hits.sort(function (a, b) { return a.depth - b.depth; });
-            return hits.length ? hits[0].folder : null;
-        }
-        function specFolder(tf, spec) {
-            var want = AL.singular(spec);
-            return $(tf).children("folder").filter(function (c) { return AL.singular(c.name) === want; }).first() || null;
-        }
+        var place = placement();
+        var chain = place.chain, typeFolder = place.typeFolder, specFolder = place.specFolder;
+        var templateSpecs = place.templateSpecs, specKeys = place.specKeys;
         function where(f) { return AL.pathOf(f) + " / " + f.name; }
         function nameRules(o, name) {
             if (!String(name || "").trim()) { report.error(C, o, "name is empty"); return; }
@@ -271,7 +294,7 @@ var ALChecks = (function () {
         contentOf("element").forEach(function (o) {
             var ch = chain(o), names = ch.map(function (f) { return f.name; });
             if (names[1] !== AL.REPOS) {
-                report.error(C, o, "not in the Architecture Repositories zone: move it to '" + names[0] + " / " + AL.REPOS + "'");
+                report.error(C, o, "not in the Architecture Repositories zone: move it to '" + names[0] + " / " + AL.REPOS + "'" + TIDY);
             } else if (o.type !== "junction") {
                 var ids = ch.map(function (f) { return f.id; });
                 var tf = typeFolder(names[0], o.type);
@@ -287,8 +310,9 @@ var ALChecks = (function () {
                         report.warning(C, o, "has no specialisation but is in the folder '" + below[0].name + "' of a specialisation");
                 }
             }
-            if (o.specialization && !templateSpecs[o.specialization])
-                report.warning(C, o, "specialisation '" + o.specialization + "' is not defined by the template");
+            if (o.specialization && !templateSpecs[o.type + "|" + o.specialization])
+                report.warning(C, o, "specialisation '" + o.specialization + "' is not defined by the template for the type " +
+                    AL.typeLabel(o.type) + SPEC_HINT);
             if (o.type === "junction") return;
             nameRules(o, o.name);
             documented(o, "element");
@@ -297,9 +321,10 @@ var ALChecks = (function () {
         contentOf("relationship").forEach(function (r) {
             var names = chain(r).map(function (f) { return f.name; });
             if (names[1] !== AL.REPOS)
-                report.error(C, r, "not in the Architecture Repositories zone: move it to '" + names[0] + " / " + AL.REPOS + "'");
-            if (r.specialization && !templateSpecs[r.specialization])
-                report.warning(C, r, "specialisation '" + r.specialization + "' is not defined by the template");
+                report.error(C, r, "not in the Architecture Repositories zone: move it to '" + names[0] + " / " + AL.REPOS + "'" + TIDY);
+            if (r.specialization && !templateSpecs[r.type + "|" + r.specialization])
+                report.warning(C, r, "specialisation '" + r.specialization + "' is not defined by the template for the type " +
+                    AL.typeLabel(r.type) + SPEC_HINT);
         });
 
         contentOf("archimate-diagram-model").forEach(function (v) {
@@ -322,6 +347,6 @@ var ALChecks = (function () {
 
     return {
         metamodelLinks: metamodelLinks, views: views, properties: properties, conventions: conventions,
-        runAndPrint: runAndPrint
+        placement: placement, contentOf: contentOf, runAndPrint: runAndPrint
     };
 })();

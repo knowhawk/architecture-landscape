@@ -14,6 +14,7 @@ The template comes with jArchi scripts that create views and folders, check the 
 |---|---|---|---|
 | Create | New Scope Folder | Creates a domain, programme or project folder with its five grid-row folders | Yes |
 | Create | New View from Guide | Creates an empty view from a guide, in the right folder, with its properties | Yes |
+| Create | Tidy Folders | Moves the elements and relationships that Archi left at the root of their folders into the Architecture Repositories zone | Yes (moves only) |
 | Check | Check Metamodel Links | Finds links between your content and the generic elements of the metamodels | No |
 | Check | Check Views | Checks the name, folder and properties of your views | No |
 | Check | Check Properties | Checks the properties of your elements and relationships | No |
@@ -26,7 +27,7 @@ The template comes with jArchi scripts that create views and folders, check the 
 
 Before running a script, select your model, or any object of it, in the Models Tree. The scripts read the structure of the template from the model itself (guides, grid-row and level folders): they keep working with later releases without change. If you rename the folders `Reference Libraries` or `NAF Viewpoint Guides`, they stop with a message.
 
-The scripts that create objects can be undone with *Edit › Undo*, like any change made in Archi.
+The scripts that create or move objects can be undone with *Edit › Undo*, like any change made in Archi.
 
 ## 8.2 New Scope Folder
 
@@ -49,7 +50,16 @@ The script creates the folder, documented, with its five grid-row folders, each 
 
 The script creates an **empty** view in the grid-row folder of the viewpoint, sets `NAF Viewpoint`, `Architecture State`, `Enterprise Phase`, `Programme` and `ArchiMate Viewpoint`, copies the purpose of the guide into the documentation of the view, and opens it. It does not copy the diagram of the guide: build the view with your own content, following the guide. If the grid-row folder is missing, the script creates it; if a view of the same name exists, it asks before creating another one.
 
-## 8.4 Checks
+## 8.4 Tidy Folders
+
+Archi creates every element at the root of its root folder (for example `Business`) and every relationship at the root of `Relations`, whatever the folders of the template. After modelling by hand, run *Create › Tidy Folders*:
+
+- an element goes to the folder of its type in the Architecture Repositories zone, or to the sub-folder of its specialisation when there is one (for example `Business / Architecture Repositories / Business Actors / Organizations`);
+- a relationship goes to `Relations / Architecture Repositories`.
+
+The script first tells you how many elements and relationships it will move, and asks for confirmation; then it lists each move in the console. It moves only the content that is outside the Architecture Repositories zone, which *Check Conventions* reports as errors. It never touches the Reference Libraries, the views or the folders, and it creates or deletes nothing. An element filed in the zone but in another folder (a warning of *Check Conventions*) is left where it is: move it yourself if needed.
+
+## 8.5 Checks
 
 The checks never change the model. They look at your architecture content only: the Reference Libraries are left aside. Each message is printed in the jArchi console:
 
@@ -120,18 +130,18 @@ Folders are read from the model: the check follows the folders of your release o
 
 | Message | Level | How to fix |
 |---|---|---|
-| not in the Architecture Repositories zone: move it to '…' | Error | Move the element or relationship from the root folder, where Archi creates it, to the Architecture Repositories zone ([chapter 5](05-modelling.md)) |
+| not in the Architecture Repositories zone: move it to '…' (Create > Tidy Folders moves it) | Error | Run *Create › Tidy Folders*, or move the element or relationship from the root folder, where Archi creates it, to the Architecture Repositories zone ([chapter 5](05-modelling.md)) |
 | not in the folder of its type: move it to '…' | Warning | Move the element to the folder of its type |
 | not in the folder of its specialisation: move it to '…' | Warning | Move the element to the sub-folder of its specialisation |
 | has no specialisation but is in the folder '…' of a specialisation | Warning | Set the specialisation, or move the element to the folder of its type |
-| specialisation '…' is not defined by the template | Warning | Use a specialisation of the template; keep your own only if your organisation decided so |
+| specialisation '…' is not defined by the template for the type … | Warning | Use a specialisation of the template, on the type the template gives it; keep your own only if your organisation decided so. A release may move a specialisation to another type: follow the CHANGELOG (template 0.9 moved `Service Group` from Product to Grouping, [chapter 9](09-updating.md)) |
 | name is empty | Error | Name the element or the view |
-| name is not in Title Case ('…') | Warning | Start each word with a capital letter; *a, an, and, as, at, but, by, for, from, in, into, nor, of, on, or, per, the, to, via, vs, with* may stay in lower case except as first word; words starting with a digit or a sign are accepted |
+| name is not in Title Case ('…') | Warning | Start each word with a capital letter. Articles, conjunctions and prepositions may stay in lower case except as first word: *a, about, above, across, after, against, along, among, an, and, around, as, at, before, behind, below, beneath, beside, between, beyond, but, by, despite, during, except, for, from, in, inside, into, near, nor, of, off, on, onto, or, outside, over, past, per, since, the, through, to, toward, towards, under, until, upon, via, vs, with, within, without*. Words starting with a digit or a sign are accepted |
 | element (view, folder) has no documentation | Warning | Add a short documentation text |
 
 Junctions are only checked for their folder. Relationships are not checked for their names: they stay unnamed unless the name adds information. The singular form of names is not checked: review it yourself.
 
-## 8.5 Registers
+## 8.6 Registers
 
 Registers are the *Registers* zone of the architecture landscape ([chapter 2](02-concepts.md)). Each register script asks for an output folder and writes two files named with the date of the day:
 
@@ -148,6 +158,6 @@ The CSV files are UTF-8, comma-separated. If Excel shows a register in a single 
 
 Keep the registers outside the model: they are snapshots of a version of the model. Produce them on `main`, for example at each baseline ([chapter 7](07-version-control.md)).
 
-## 8.6 Licence and changes
+## 8.7 Licence and changes
 
 The scripts are licensed under the MIT licence (`scripts/LICENCE`). You may adapt them to your organisation. Keep your changes in a separate folder: a new release of the template replaces the scripts of the template.

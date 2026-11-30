@@ -16,6 +16,7 @@ These scripts are licensed under the MIT licence ([LICENCE](LICENCE)); the templ
 | Folder | Script | Purpose | Changes the model |
 |---|---|---|---|
 | Create | New View from Guide | Creates an empty view `<code> <Subject>` in the folder of its level, scope and grid row, with the view properties (NAF Viewpoint, Architecture State, Enterprise Phase, Programme, ArchiMate Viewpoint) and the Purpose of its guide as documentation. The guide diagram is not copied: build the view with your architecture content, following the guide. | Yes |
+| Create | Tidy Folders | Moves the elements and relationships that Archi created at the root of their folders into the Architecture Repositories zone: an element to the folder of its type or specialisation, a relationship to `Relations / Architecture Repositories`. Asks for confirmation, lists each move; never touches the Reference Libraries, views or folders. | Yes (moves only) |
 | Create | New Scope Folder | Creates a documented domain, programme or project folder under `2 Domain`, `3 Programme` or `4 Project`, with its five grid-row folders. | Yes |
 | Check | Check Metamodel Links | Relationships between the architecture content and the generic elements of the ArchiMate Metamodel or the NAF Metamodel; content views showing a generic element. | No |
 | Check | Check Views | View name `<code> <Subject>`, NAF Viewpoint, grid-row folder, Architecture State, Enterprise Phase, Programme. | No |

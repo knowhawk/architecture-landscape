@@ -27,7 +27,7 @@ Application / Architecture Repositories / Application Components / Applications
 - Inside `Architecture Repositories`, there is one sub-folder per element type, in the order active structure, behaviour, passive structure.
 - When a type carries at least two specialisations, its folder has one sub-folder per specialisation (for example `Business Actors` has `Actors`, `Organizations` and `Persons`). An element **without** specialisation stays at the root of its type folder.
 - Relationships go in `Relations / Architecture Repositories`, without sub-folders.
-- Archi creates every new element at the root of its root folder (for example `Strategy`). **Move it** to its folder in the Architecture Repositories zone.
+- Archi creates every new element at the root of its root folder (for example `Strategy`), and every new relationship at the root of `Relations`. After modelling by hand, run the script *Create › Tidy Folders*: it moves them to their folders in the Architecture Repositories zone ([chapter 8](08-scripts.md)). You can also move them yourself: a multiple selection in the Models Tree moves many objects at once.
 - Give every element a short documentation text.
 
 The full list of folders is in the [appendix](appendix-structure.md).
@@ -97,7 +97,11 @@ A guide draws each pattern once. When a rule names "Business / Application / Tec
 ## 5.7 Motivation: stakeholders and concerns
 
 - A **Stakeholder** (Motivation) is a party with interests in the architecture. A **Business Role** (Business layer) is a responsibility in the operation of the enterprise. They are different perspectives: link them through a **Business Actor** that plays the role and is (or represents) the stakeholder.
-- A **Concern** is a Driver specialised `Concern`. Reuse the Concerns of the Reference Libraries (`Motivation / Reference Libraries / Concerns`) and associate your Stakeholders with them. A concern specific to your enterprise is a new Driver specialised `Concern`, in `Motivation / Architecture Repositories / Drivers / Concerns`.
+- A **Concern** is a Driver specialised `Concern`. There are two kinds:
+  - **Reference Concerns**, in `Motivation / Reference Libraries / Concerns`: the concerns that the viewpoints of NAF frame. Reuse them: associate your Stakeholders with them, never copy them. The association is your content (it is filed in `Relations / Architecture Repositories`); the Concern itself stays untouched, and the chain stakeholder → concern → viewpoint → view stays whole.
+  - **Concerns of your enterprise**, in `Motivation / Architecture Repositories / Drivers / Concerns`: create one only when no reference Concern says what your stakeholder cares about. You may associate it with the closest reference Concern to keep the trace.
+
+  *Example.* The `Library Director` of Example Library Network is associated with the reference Concern `Service Planning`. The branch librarians also care that readers never queue to return items: no reference Concern says this, so the instance has its own Concern `Readers Must Not Queue at Returns`, associated with `Service Planning`.
 - A finding about the current situation is an **Assessment** linked to the Driver it concerns, never a Driver.
 
 ## 5.8 Relationships

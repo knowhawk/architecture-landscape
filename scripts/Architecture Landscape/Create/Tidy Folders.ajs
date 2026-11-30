@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Olivier Sabbe
+// Architecture Landscape - Tidy Folders
+//
+// Archi places every element and relationship created in a view at the root of its top-level folder
+// (Business, Relations...). This script moves the architecture content that is outside the
+// Architecture Repositories zone into it: an element into the folder of its type, or of its
+// specialisation; a relationship into Relations / Architecture Repositories. It is what Check Conventions
+// reports as C1 errors. The Reference Libraries, the views and the folders are never touched; nothing is
+// created or deleted. Folders are read from the model (principle J2).
+
+load(__DIR__ + "../../lib/al-common.js");
+load(__DIR__ + "../../lib/al-checks.js");
+
+AL.requireModel();
+console.clear();
+
+var place = ALChecks.placement();
+var moves = [], unplaced = [];
+function label(o) {
+    return o.name || (/-relationship$/.test(o.type) ? o.source.name + " -> " + o.target.name : AL.typeLabel(o.type));
+}
+
+function plan(o) {
+    var ch = place.chain(o);
+    if (!ch.length || (ch.length > 1 && ch[1].name === AL.REPOS)) return;       // already in the zone
+    var root = ch[0].name;
+    var dest = place.target(o, root);
+    if (dest) moves.push({ obj: o, from: AL.pathOf(o), to: dest });
+    else unplaced.push(o);
+}
+ALChecks.contentOf("element").forEach(plan);
+ALChecks.contentOf("relationship").forEach(plan);
+
+if (!moves.length && !unplaced.length) {
+    window.alert("Tidy Folders: all the architecture content is already in the Architecture Repositories zone.");
+    exit();
+}
+
+var nEl = moves.filter(function (m) { return !/-relationship$/.test(m.obj.type); }).length;
+var question = "Tidy Folders will move " + nEl + " element(s) and " + (moves.length - nEl) +
+    " relationship(s) into the Architecture Repositories zone" +
+    (unplaced.length ? " (" + unplaced.length + " object(s) without a target folder stay where they are)" : "") +
+    ". Continue?";
+if (!window.confirm(question)) exit();
+
+moves.forEach(function (m) { m.to.add(m.obj); });
+
+console.show();
+moves.forEach(function (m) {
+    console.log("Moved '" + label(m.obj) + "' (" + AL.typeLabel(m.obj.type) + ") from '" +
+        m.from + "' to '" + AL.pathOf(m.to) + " / " + m.to.name + "'");
+});
+unplaced.forEach(function (o) {
+    console.log("Not moved: '" + label(o) + "' (" + AL.typeLabel(o.type) +
+        "): no Architecture Repositories zone in '" + AL.pathOf(o) + "'");
+});
+console.log("Tidy Folders: " + moves.length + " object(s) moved, " + unplaced.length + " not moved. Run Check Conventions to confirm.");
