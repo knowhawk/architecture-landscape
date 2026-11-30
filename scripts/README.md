@@ -20,9 +20,12 @@ These scripts are licensed under the MIT licence ([LICENCE](LICENCE)); the templ
 | Check | Check Metamodel Links | Relationships between the architecture content and the generic elements of the ArchiMate Metamodel or the NAF Metamodel; content views showing a generic element. | No |
 | Check | Check Views | View name `<code> <Subject>`, NAF Viewpoint, grid-row folder, Architecture State, Enterprise Phase, Programme. | No |
 | Check | Check Properties | Lifecycle Status and Change Reference; State, Initial State, State Transition and their events; Attribute and Physical Characteristic; Readiness Level; Protocol and Standard on relationships; numbered keys and list values. | No |
-| Check | Run All Checks | Runs the three checks and prints a summary. Run it before each pull request, together with the Archi Validator. | No |
+| Check | Check Conventions | Elements and relationships outside the Architecture Repositories zone (error); elements outside the folder of their type or specialisation; empty names (error); names not in Title Case; missing documentation of elements, views and folders; specialisations not defined by the template. | No |
+| Check | Run All Checks | Runs the four checks and prints a summary. Run it before each pull request, together with the Archi Validator. | No |
 | Registers | Register Viewpoint Usage | Writes `viewpoint-usage-<date>.csv` (one line per view) and `.md` (matrix scope x viewpoint) in a folder you choose. | No |
 | Registers | Register Lifecycle | Writes `lifecycle-<date>.csv` (one line per concept with a Lifecycle Status) and `.md` (summary and portfolio of changes) in a folder you choose. | No |
+| Registers | Register Standards | Writes `standards-<date>.csv` (one line per object and value of Standard, Standard Group, Profile or Protocol) and `.md` (objects per standard; Active elements without any, for information) in a folder you choose. | No |
+| Registers | Relationship Matrix | Asks for a source type and a target type (and optionally a level or scope folder), then writes `relationship-matrix-<source>-<target>-<date>.csv` and `.md` (matrix, sources and targets without any relationship) in a folder you choose. | No |
 
 The checks only look at the architecture content: the Reference Libraries are left aside. Each message gives the level (ERROR or WARNING), the check, the object (name, type and folder) and the rule broken. Errors break a rule of the template; warnings point at something to review.
 

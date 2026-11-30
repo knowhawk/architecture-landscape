@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Olivier Sabbe
+// Architecture Landscape - Register Standards
+//
+// Register of the standards, standard groups, profiles and protocols of the architecture content
+// (viewpoint A8, NAF Registers zone):
+// - standards-<date>.csv: one line per object and value of Standard, Standard Group, Profile or Protocol,
+//   including the Flow relationships of resource interactions;
+// - standards-<date>.md: objects per standard, then the Active elements that carry none (for information).
+// Read-only: the model is not modified.
+
+load(__DIR__ + "../../lib/al-common.js");
+
+AL.requireModel();
+
+var KEYS = ["Standard", "Standard Group", "Profile", "Protocol"];
+
+function label(o) {
+    return o.name || (o.source && o.target ? o.source.name + " -> " + o.target.name : "");
+}
+
+var lines = [], withStandard = {};
+$("concept").each(function (o) {
+    if (AL.isInReferenceLibraries(o)) return;
+    KEYS.forEach(function (k) {
+        AL.props(o, k).forEach(function (v) {
+            lines.push([k, v, label(o), AL.typeLabel(o.type), o.specialization || "", AL.pathOf(o),
+                o.prop("Lifecycle Status") || "", $(o).viewRefs().size(), o.id]);
+            withStandard[o.id] = true;
+        });
+    });
+});
+lines.sort(function (a, b) {
+    return KEYS.indexOf(a[0]) - KEYS.indexOf(b[0]) || a[1].localeCompare(b[1]) || a[2].localeCompare(b[2]);
+});
+
+// Objects per value
+var groups = [], seen = {};
+lines.forEach(function (l) {
+    var k = l[0] + "|" + l[1];
+    if (!seen[k]) { seen[k] = { key: l[0], value: l[1], ids: [], names: [] }; groups.push(seen[k]); }
+    if (seen[k].ids.indexOf(l[8]) < 0) { seen[k].ids.push(l[8]); seen[k].names.push(l[2] + " (" + l[3] + ")"); }
+});
+var byValue = groups.map(function (g) { return [g.key, g.value, g.ids.length, g.names.join("; ")]; });
+
+// Active elements without any standard (information only: not a rule of the template)
+var bare = [];
+$("element").each(function (o) {
+    if (AL.isInReferenceLibraries(o) || o.type === "junction") return;
+    if (o.prop("Lifecycle Status") === "Active" && !withStandard[o.id])
+        bare.push([o.name, AL.typeLabel(o.type), o.specialization || "", AL.pathOf(o)]);
+});
+bare.sort(function (a, b) { return a[0].localeCompare(b[0]); });
+
+var dir = AL.askOutputDir("Folder for the Standards register");
+if (!dir) exit();
+var stamp = AL.today();
+var csvPath = AL.writeText(dir, "standards-" + stamp + ".csv", AL.csv(
+    ["Key", "Value", "Name", "Type", "Specialisation", "Folder", "Lifecycle Status", "Views"],
+    lines.map(function (l) { return l.slice(0, 8); })));
+var md = "# Standards - " + model.name + " - " + stamp + "\n\n" +
+    lines.length + " value(s) of " + KEYS.join(", ") + " on the architecture content; " +
+    groups.length + " distinct standard(s), group(s), profile(s) or protocol(s).\n\n" +
+    "## By standard\n\n" + (byValue.length ? AL.mdTable(["Key", "Value", "Objects", "Names"], byValue) : "None.\n") +
+    "\n## Active elements without any standard\n\nFor information only: the template does not require a standard on every element.\n\n" +
+    (bare.length ? AL.mdTable(["Name", "Type", "Specialisation", "Folder"], bare) : "None.\n");
+var mdPath = AL.writeText(dir, "standards-" + stamp + ".md", md);
+
+console.show();
+console.log("Standards: " + lines.length + " value(s), " + groups.length + " distinct, " + bare.length + " Active element(s) without any.");
+console.log("Written: " + csvPath);
+console.log("Written: " + mdPath);

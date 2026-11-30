@@ -1,3 +1,9 @@
+---
+title: "9. Updating to a new release"
+parent: User Guide
+nav_order: 9
+---
+
 # 9. Updating to a new release
 
 New releases of the template improve the Reference Libraries: guides, metamodels, specialisations, viewpoints, concerns, folder documentation and the view **0 Read Me**. This chapter explains how to bring them into your instance without touching your architecture content.
@@ -39,7 +45,7 @@ Archi merges the objects by identifier: an object of the release that already ex
 
 ### Renamed folders
 
-A release may rename folders of the template; the import renames them in the Reference Libraries and in `1 Enterprise`. The grid-row folders you created yourself under your scope folders keep their old name: rename them by hand. *Check Views* reports, with a warning, those that contain views; check the empty ones yourself. Template 0.7 renamed `A Architecture Meta-Data` to `A Architecture Foundation`.
+A release may rename folders of the template; the import renames them in the Reference Libraries and in `1 Enterprise`. The grid-row folders you created yourself under your scope folders keep their old name: rename them by hand. *Check Views* reports each of them with a warning, even when it is empty. Template 0.7 renamed `A Architecture Meta-Data` to `A Architecture Foundation`.
 
 ## 9.4 Update the scripts
 

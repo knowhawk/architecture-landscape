@@ -67,15 +67,23 @@ var ALChecks = (function () {
         if (programmeLevel) $(programmeLevel).children("folder").each(function (f) { programmes.push(f.name); });
         var seen = {};
 
+        // Grid-row folders still carrying a name changed by a release: reported once per folder,
+        // whether or not they contain views.
+        AL.levels().forEach(function (l) {
+            $(l).find("folder").each(function (f) {
+                if (LEGACY_ROWS[f.name] && rows.indexOf(LEGACY_ROWS[f.name]) >= 0)
+                    report.warning(C, f, "folder '" + f.name + "' was renamed '" + LEGACY_ROWS[f.name] + "' in template 0.7: rename it");
+            });
+        });
+
         contentOf("archimate-diagram-model").forEach(function (v) {
             var path = AL.folderPath(v);
             if (path.length === 1 && v.name === "0 Read Me") return;
             var row = path[path.length - 1];
             var levelName = path.length > 1 ? path[1] : "";
             if (rows.indexOf(row) < 0) {
-                if (LEGACY_ROWS[row] && rows.indexOf(LEGACY_ROWS[row]) >= 0)
-                    report.warning(C, v, "folder '" + row + "' was renamed '" + LEGACY_ROWS[row] + "' in template 0.7: rename it");
-                else report.error(C, v, "not in a grid-row folder (" + rows.join(", ") + ")");
+                if (!(LEGACY_ROWS[row] && rows.indexOf(LEGACY_ROWS[row]) >= 0))   // renamed folder: reported above
+                    report.error(C, v, "not in a grid-row folder (" + rows.join(", ") + ")");
             }
 
             var key = path.join("/") + "/" + v.name;
@@ -208,6 +216,103 @@ var ALChecks = (function () {
         contentOf("relationship").forEach(function (r) { checkObject(r, true); });
     }
 
+    // ---------- 6. Conventions ----------
+    // C1 element or relationship outside the Architecture Repositories zone (error);
+    // C2 element outside the folder of its type, or of its specialisation (warning);
+    // C3 element, view or folder without documentation (warning); C4 empty name (error);
+    // C5 name not in Title Case (warning); C6 specialisation not defined by the template (warning).
+    // Folders are read from the model: no folder name is hard-coded (principle J2).
+    function conventions(report) {
+        var C = "Conventions";
+
+        function chain(o) {                       // folders containing o, top-level folder first
+            var out = [], p = $(o).parent("folder").first();
+            while (p) { out.unshift(p); p = $(p).parent("folder").first(); }
+            return out;
+        }
+
+        // Specialisations of the template = those used in the Reference Libraries.
+        var templateSpecs = {};
+        $("concept").each(function (o) { if (inRef(o) && o.specialization) templateSpecs[o.specialization] = true; });
+        var specKeys = Object.keys(templateSpecs).map(AL.singular);
+
+        // Folders of each Architecture Repositories zone, by root folder name.
+        var zone = {};
+        $("folder").each(function (f) {
+            if (f.name !== AL.REPOS) return;
+            var ch = chain(f);
+            if (ch.length !== 1) return;
+            var list = [];
+            (function walk(parent, depth) {
+                $(parent).children("folder").each(function (c) { list.push({ folder: c, depth: depth }); walk(c, depth + 1); });
+            })(f, 1);
+            zone[ch[0].name] = list;
+        });
+        function typeFolder(rootName, type) {
+            var label = AL.singular(AL.typeLabel(type));
+            var hits = (zone[rootName] || []).filter(function (x) { return AL.singular(x.folder.name) === label; });
+            hits.sort(function (a, b) { return a.depth - b.depth; });
+            return hits.length ? hits[0].folder : null;
+        }
+        function specFolder(tf, spec) {
+            var want = AL.singular(spec);
+            return $(tf).children("folder").filter(function (c) { return AL.singular(c.name) === want; }).first() || null;
+        }
+        function where(f) { return AL.pathOf(f) + " / " + f.name; }
+        function nameRules(o, name) {
+            if (!String(name || "").trim()) { report.error(C, o, "name is empty"); return; }
+            var bad = AL.titleCaseProblems(name);
+            if (bad.length) report.warning(C, o, "name is not in Title Case ('" + bad.join("', '") + "')");
+        }
+        function documented(o, what) {
+            if (!String(o.documentation || "").trim()) report.warning(C, o, what + " has no documentation");
+        }
+
+        contentOf("element").forEach(function (o) {
+            var ch = chain(o), names = ch.map(function (f) { return f.name; });
+            if (names[1] !== AL.REPOS) {
+                report.error(C, o, "not in the Architecture Repositories zone: move it to '" + names[0] + " / " + AL.REPOS + "'");
+            } else if (o.type !== "junction") {
+                var ids = ch.map(function (f) { return f.id; });
+                var tf = typeFolder(names[0], o.type);
+                if (tf && ids.indexOf(tf.id) < 0) {
+                    report.warning(C, o, "not in the folder of its type: move it to '" + where(tf) + "'");
+                } else if (tf && o.specialization) {
+                    var sf = specFolder(tf, o.specialization);
+                    if (sf && ids.indexOf(sf.id) < 0)
+                        report.warning(C, o, "not in the folder of its specialisation: move it to '" + where(sf) + "'");
+                } else if (tf) {
+                    var below = ch.slice(ids.indexOf(tf.id) + 1).filter(function (f) { return specKeys.indexOf(AL.singular(f.name)) >= 0; });
+                    if (below.length)
+                        report.warning(C, o, "has no specialisation but is in the folder '" + below[0].name + "' of a specialisation");
+                }
+            }
+            if (o.specialization && !templateSpecs[o.specialization])
+                report.warning(C, o, "specialisation '" + o.specialization + "' is not defined by the template");
+            if (o.type === "junction") return;
+            nameRules(o, o.name);
+            documented(o, "element");
+        });
+
+        contentOf("relationship").forEach(function (r) {
+            var names = chain(r).map(function (f) { return f.name; });
+            if (names[1] !== AL.REPOS)
+                report.error(C, r, "not in the Architecture Repositories zone: move it to '" + names[0] + " / " + AL.REPOS + "'");
+            if (r.specialization && !templateSpecs[r.specialization])
+                report.warning(C, r, "specialisation '" + r.specialization + "' is not defined by the template");
+        });
+
+        contentOf("archimate-diagram-model").forEach(function (v) {
+            var path = AL.folderPath(v);
+            if (path.length === 1 && v.name === "0 Read Me") return;
+            var n = AL.parseViewName(v.name);
+            nameRules(v, n ? n.subject : v.name);
+            documented(v, "view");
+        });
+
+        contentOf("folder").forEach(function (f) { documented(f, "folder"); });
+    }
+
     function runAndPrint(name, fn) {
         var r = new AL.Report(name);
         fn(r);
@@ -216,7 +321,7 @@ var ALChecks = (function () {
     }
 
     return {
-        metamodelLinks: metamodelLinks, views: views, properties: properties,
+        metamodelLinks: metamodelLinks, views: views, properties: properties, conventions: conventions,
         runAndPrint: runAndPrint
     };
 })();

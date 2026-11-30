@@ -1,3 +1,9 @@
+---
+title: "3. Getting started"
+parent: User Guide
+nav_order: 3
+---
+
 # 3. Getting started
 
 This chapter takes you from a release of the template to a first checked view in your own instance.

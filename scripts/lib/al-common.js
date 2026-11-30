@@ -199,6 +199,39 @@ var AL = (function () {
         return m ? { name: m[1].trim(), value: m[2].trim() } : null;
     }
 
+    // Singular, lower-case form of a folder, type or specialisation name, word by word:
+    // "Business Actors" -> "business actor", "Facilities" -> "facility", "Courses of Action" -> "course of action".
+    function singular(name) {
+        return String(name || "").split(/\s+/).filter(function (w) { return w; }).map(function (w) {
+            var l = w.toLowerCase();
+            if (/ies$/.test(l) && l.length > 4) return l.slice(0, -3) + "y";
+            if (/(sses|xes|ches|shes)$/.test(l)) return l.slice(0, -2);
+            if (/s$/.test(l) && !/ss$/.test(l) && l.length > 3) return l.slice(0, -1);
+            return l;
+        }).join(" ");
+    }
+
+    // jArchi type -> readable label: "application-component" -> "Application Component".
+    function typeLabel(type) {
+        return String(type || "").replace(/-relationship$/, "").split("-").map(function (w) {
+            return w.charAt(0).toUpperCase() + w.slice(1);
+        }).join(" ");
+    }
+
+    // Words of a name that break Title Case: each word starts with a capital letter, except the small
+    // words below when they are not the first word; words starting with a digit or a sign are accepted.
+    var SMALL_WORDS = ["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "nor",
+        "of", "on", "or", "per", "the", "to", "via", "vs", "with"];
+    function titleCaseProblems(name) {
+        var words = String(name || "").split(/\s+/).filter(function (w) { return w; });
+        return words.filter(function (w, i) {
+            var c = w.charAt(0);
+            if (c.toLowerCase() === c.toUpperCase()) return false;      // digit, sign, bracket...
+            if (c === c.toUpperCase()) return false;                       // starts with a capital
+            return i === 0 || SMALL_WORDS.indexOf(w) < 0;                  // lower case: only small words
+        });
+    }
+
     // Repeated property written as a numbered key ("State 1", "Standard_2").
     function isNumberedKey(key) {
         return /^.+?[ _-]?\d+$/.test(key) && !/^\d+$/.test(key);
@@ -282,6 +315,7 @@ var AL = (function () {
         props: props, propKeys: propKeys,
         parseViewName: parseViewName, parseTransition: parseTransition,
         parseNameValue: parseNameValue, isNumberedKey: isNumberedKey,
+        singular: singular, typeLabel: typeLabel, titleCaseProblems: titleCaseProblems,
         csv: csv, mdTable: mdTable, askOutputDir: askOutputDir, writeText: writeText, today: today,
         Report: Report
     };

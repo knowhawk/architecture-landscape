@@ -2,6 +2,28 @@
 
 All notable changes to the Architecture Landscape template are documented here. Versions follow [Semantic Versioning](https://semver.org/): 0.x releases are initial development; 1.0 will cover the whole NAF grid in scope.
 
+## [0.8] – 2026-11-30
+
+### Added
+- Documentation website (GitHub Pages, built by Jekyll from `docs/` with the theme Just the Docs): https://knowhawk.github.io/architecture-landscape/ — home page, user guide with search, presentations.
+- View *01 NAF Relationship Patterns* (Views / Reference Libraries / NAF Metamodel): the 22 NAF Metamodel relationships that the viewpoint guides state in their notes without drawing them.
+- Script *Check Conventions*, also run by *Run All Checks*: elements and relationships outside the Architecture Repositories zone (error); elements outside the folder of their type or specialisation; empty names (error); names not in Title Case; elements, views and folders without documentation; specialisations not defined by the template.
+- Script *Register Standards*: standards, standard groups, profiles and protocols of the architecture content (viewpoint A8), in CSV and Markdown.
+- Script *Relationship Matrix*: relationships from the elements of one type to those of another, optionally limited to a level or scope folder, in CSV and Markdown.
+
+### Changed
+- *99 Complete Metamodel* now shows all the relationships between the generic elements, as its documentation says: the 7 Serving relationships between services are added; the reflexive connections of the three services get a visible loop.
+- *Check Views* reports a grid-row folder renamed by a release once per folder, including empty folders (in 0.7, only through the views it contained).
+- Specialisation sub-folders added where a type carries two specialisations, as for the other types: `Business Roles` (Posts, Roles) and `Drivers` (Concerns, Rationales). Enterprise-specific concerns now go to `Motivation / Architecture Repositories / Drivers / Concerns`.
+- User guide: chapter 5 (concerns), chapter 8 (new scripts and messages), chapter 9 (renamed folders), appendix A (NAF Metamodel views, new sub-folders); it applies to 0.8 and later.
+- View *0 Read Me*: section 2 says that the NAF Metamodel holds one element per element specialisation; section 8 adds *Check › Run All Checks* after an update.
+
+### Fixed
+- The Archi Validator no longer reports unused relationships (known issue of 0.7).
+
+### Notes
+- **Instances updated from 0.7**: the import adds the new sub-folders. *Check Conventions* then reports the Business Roles specialised Post or Role, and the Drivers specialised Concern or Rationale, that are still at the root of their type folder: move them to their sub-folder.
+
 ## [0.7] – 2026-11-29
 
 ### Added

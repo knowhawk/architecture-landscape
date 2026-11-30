@@ -1,0 +1,100 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Olivier Sabbe
+// Architecture Landscape - Relationship Matrix
+//
+// Matrix of the relationships from the elements of one type to the elements of another type
+// (a specialisation counts as a type), for example Application Component x Data Object:
+// - relationship-matrix-<source>-<target>-<date>.csv: sources in rows, targets in columns,
+//   relationship types in the cells;
+// - relationship-matrix-<source>-<target>-<date>.md: the same matrix, then the sources and targets
+//   without any relationship in the matrix.
+// Optionally limited to the elements shown in the views of one level or scope folder.
+// Read-only: the model is not modified.
+
+load(__DIR__ + "../../lib/al-common.js");
+
+AL.requireModel();
+
+// "Type" or "Specialisation (Type)"
+function kindOf(o) {
+    return o.specialization ? o.specialization + " (" + AL.typeLabel(o.type) + ")" : AL.typeLabel(o.type);
+}
+
+var elements = [];
+$("element").each(function (o) {
+    if (!AL.isInReferenceLibraries(o) && o.type !== "junction") elements.push(o);
+});
+var kinds = [];
+elements.forEach(function (o) { var k = kindOf(o); if (kinds.indexOf(k) < 0) kinds.push(k); });
+kinds.sort();
+if (!kinds.length) { window.alert("The Architecture Repositories zone has no element yet."); exit(); }
+
+var source = AL.select("Source type", kinds);
+if (!source) exit();
+var target = AL.select("Target type", kinds);
+if (!target) exit();
+
+// Optional scope: a level folder or a scope folder of the views
+var ALL = "(whole model)";
+var scopes = [ALL], scopeFolders = {};
+AL.levels().forEach(function (l) {
+    scopes.push(l.name); scopeFolders[l.name] = l;
+    $(l).children("folder").each(function (f) {
+        if (AL.rows().indexOf(f.name) < 0) { var k = l.name + " / " + f.name; scopes.push(k); scopeFolders[k] = f; }
+    });
+});
+var scope = AL.select("Limit to the views of", scopes);
+if (!scope) exit();
+var inScope = null;
+if (scope !== ALL) {
+    inScope = {};
+    $(scopeFolders[scope]).find("archimate-diagram-model").each(function (v) {
+        $(v).find().each(function (d) { if (d.concept) inScope[d.concept.id] = true; });
+    });
+}
+
+function pick(kind) {
+    return elements.filter(function (o) { return kindOf(o) === kind && (!inScope || inScope[o.id]); })
+        .sort(function (a, b) { return a.name.localeCompare(b.name); });
+}
+var sources = pick(source), targets = pick(target);
+var tIndex = {};
+targets.forEach(function (t, i) { tIndex[t.id] = i; });
+
+var cells = sources.map(function () { return targets.map(function () { return []; }); });
+sources.forEach(function (s, i) {
+    $(s).rels().each(function (r) {
+        if (r.source.id !== s.id || !(r.target.id in tIndex)) return;
+        var t = AL.typeLabel(r.type).toLowerCase();
+        var c = cells[i][tIndex[r.target.id]];
+        if (c.indexOf(t) < 0) c.push(t);
+    });
+});
+var rows = sources.map(function (s, i) { return [s.name].concat(cells[i].map(function (c) { return c.sort().join("; "); })); });
+var header = [source + " \\ " + target].concat(targets.map(function (t) { return t.name; }));
+var lonelySources = sources.filter(function (s, i) { return cells[i].every(function (c) { return !c.length; }); });
+var lonelyTargets = targets.filter(function (t, j) { return cells.every(function (r) { return !r[j].length; }); });
+var links = 0;
+cells.forEach(function (r) { r.forEach(function (c) { if (c.length) links++; }); });
+
+function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+var dir = AL.askOutputDir("Folder for the Relationship Matrix");
+if (!dir) exit();
+var stamp = AL.today();
+var base = "relationship-matrix-" + slug(source) + "-" + slug(target) + "-" + stamp;
+var csvPath = AL.writeText(dir, base + ".csv", AL.csv(header, rows));
+var md = "# Relationship Matrix - " + model.name + " - " + stamp + "\n\n" +
+    "Relationships from **" + source + "** (rows) to **" + target + "** (columns)" +
+    (inScope ? ", limited to the elements shown in the views of " + scope : "") + ": " +
+    sources.length + " source(s), " + targets.length + " target(s), " + links + " linked pair(s).\n\n" +
+    (sources.length && targets.length ? AL.mdTable(header, rows) : "No element to show.\n") +
+    "\n## Sources without any relationship to " + target + "\n\n" +
+    (lonelySources.length ? lonelySources.map(function (o) { return "- " + o.name; }).join("\n") + "\n" : "None.\n") +
+    "\n## Targets without any relationship from " + source + "\n\n" +
+    (lonelyTargets.length ? lonelyTargets.map(function (o) { return "- " + o.name; }).join("\n") + "\n" : "None.\n");
+var mdPath = AL.writeText(dir, base + ".md", md);
+
+console.show();
+console.log("Relationship Matrix " + source + " x " + target + ": " + sources.length + " x " + targets.length + ", " + links + " linked pair(s).");
+console.log("Written: " + csvPath);
+console.log("Written: " + mdPath);

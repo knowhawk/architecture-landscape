@@ -1,3 +1,9 @@
+---
+title: "6. Properties"
+parent: User Guide
+nav_order: 6
+---
+
 # 6. Properties
 
 The template records several NAF concepts as **properties** of elements, relationships and views instead of separate elements: states, attributes, standards, lifecycle… This chapter gives the exact format of each property. The script *Check Properties* checks most of them ([chapter 8](08-scripts.md)).

@@ -1,3 +1,9 @@
+---
+title: "2. Concepts"
+parent: User Guide
+nav_order: 2
+---
+
 # 2. Concepts
 
 This chapter gives the big picture. The details are in the following chapters and in the view **0 Read Me** of the model.

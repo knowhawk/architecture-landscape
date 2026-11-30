@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Olivier Sabbe
+// Architecture Landscape - Check Conventions
+//
+// Reports architecture content that breaks the conventions of the template: elements and relationships
+// outside the Architecture Repositories zone (error), elements outside the folder of their type or
+// specialisation, missing documentation, names not in Title Case, empty names (error), specialisations
+// not defined by the template. Read-only: the model is not modified.
+
+load(__DIR__ + "../../lib/al-common.js");
+load(__DIR__ + "../../lib/al-checks.js");
+
+AL.requireModel();
+console.clear();
+ALChecks.runAndPrint("Check Conventions", ALChecks.conventions);

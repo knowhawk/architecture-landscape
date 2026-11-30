@@ -1,3 +1,9 @@
+---
+title: "7. Version control"
+parent: User Guide
+nav_order: 7
+---
+
 # 7. Version control
 
 Your instance is a Git repository managed with coArchi ([chapter 4](04-hosting-an-instance.md)). Git carries the approval of your architecture; properties carry its state in time.
