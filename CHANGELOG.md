@@ -9,6 +9,9 @@ All notable changes to the Architecture Landscape template are documented here. 
 
 ### Changed
 - User guide: an empty repository must be created without any file, and the first *Publish Changes…* fails otherwise (4.2, 10.4); platform folders such as `.azuredevops/` sit next to the model (4.5); the import never deletes (9.2); introduction to versions (1.5).
+- Read Me: section 8 says that the import never deletes, and what a version number promises; title v1.0.
+- Presentations: up to date with 0.8, 0.9 and 1.0 (Check Conventions, Tidy Folders, the four registers, mapping figures, hosting, updating).
+- Template Version 1.0.
 
 ## [0.9] – 2026-11-30
 
