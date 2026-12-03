@@ -1,6 +1,14 @@
 # Changelog
 
-All notable changes to the Architecture Landscape template are documented here. Versions follow [Semantic Versioning](https://semver.org/): 0.x releases are initial development; 1.0 will cover the whole NAF grid in scope.
+All notable changes to the Architecture Landscape template are documented here. Versions follow [Semantic Versioning](https://semver.org/), applied to what an instance depends on: see the [versioning policy](docs/user-guide/09-updating.md#97-versioning-policy). 0.x releases were initial development.
+
+## [1.0] – unreleased
+
+### Added
+- User guide: section 9.7 *Versioning policy* (what makes a major, minor or patch release; stable identifiers; deprecation before removal); section 6.9 *Properties of your organisation*; personal access token settings for GitHub, Azure DevOps and GitLab (4.4).
+
+### Changed
+- User guide: an empty repository must be created without any file, and the first *Publish Changes…* fails otherwise (4.2, 10.4); platform folders such as `.azuredevops/` sit next to the model (4.5); the import never deletes (9.2); introduction to versions (1.5).
 
 ## [0.9] – 2026-11-30
 

@@ -55,7 +55,9 @@ To put your instance under version control, share it with coArchi (Archi's colla
 
 ### Updating the Reference Libraries of an instance
 
-On a dedicated branch of your instance: **File › Import › Another Model…** with the `.archimate` of the new release (Archi cannot import an `.architemplate`), option **Update existing objects and folders** only. Then set the model property *Template Version* by hand, run the Validator and merge. This works only for instances created from an `.archimate` file of a release. Details, including folders renamed by a release, are in [Updating to a new release](docs/user-guide/09-updating.md).
+On a dedicated branch of your instance: **File › Import › Another Model…** with the `.archimate` of the new release (Archi cannot import an `.architemplate`), option **Update existing objects and folders** only. Then set the model property *Template Version* by hand, run the Validator and merge. This works only for instances created from an `.archimate` file of a release. The import never deletes: objects removed by a release are deleted by hand, as its CHANGELOG notes explain. Details, including folders renamed by a release, are in [Updating to a new release](docs/user-guide/09-updating.md).
+
+From 1.0, versions follow a [versioning policy](docs/user-guide/09-updating.md#97-versioning-policy): a major release may need a manual migration, a minor release only adds, a patch only corrects, and nothing is removed without a deprecation in an earlier minor release.
 
 `tools/compare_ids.py` checks that an instance shares the identifiers of a release (see [tools/README.md](tools/README.md)).
 

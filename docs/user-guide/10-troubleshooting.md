@@ -41,8 +41,9 @@ nav_order: 10
 
 | Symptom | Cause | What to do |
 |---|---|---|
+| The first *Publish Changes…* of a new instance fails | The repository is not empty: the platform created a first commit (README, licence, `.gitignore`) | Delete the repository and create it again without any file ([chapter 4](04-hosting-an-instance.md), section 4.2), or ask its administrator to do so |
 | *Publish Changes…* is rejected on `main` | `main` is protected: it changes only through pull requests | Create a branch from `main` and move your work there ([chapter 7](07-version-control.md)) |
-| *Publish Changes…* asks for credentials again, or fails to authenticate | The personal access token has expired or lacks rights | Create a new token with read and write access to the repository content ([chapter 4](04-hosting-an-instance.md)) |
+| *Publish Changes…* asks for credentials again, or fails to authenticate | The personal access token has expired or lacks rights | Create a new token with the settings of your platform ([chapter 4](04-hosting-an-instance.md), section 4.4) |
 | coArchi reports a conflict | Two branches changed the same object | Resolve it in the dialog of coArchi, then run the Validator and *Run All Checks* again; keep branches short to avoid conflicts ([chapter 7](07-version-control.md)) |
 | Your branch does not contain changes merged into `main` since you created it | Branches do not follow `main` on their own | Switch to your branch, right-click `main` in the *Branches* view, *Merge Branch into Current Branch…* |
 

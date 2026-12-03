@@ -47,7 +47,9 @@ The scripts need the jArchi plug-in (version 1.12 or later).
 1. If jArchi is not installed: *Help › Manage Plug-ins…*, install jArchi, then restart Archi.
 2. Unzip `Architecture_Landscape_<version>_scripts.zip` in a folder of your choice. It contains `scripts/` and `tools/`.
 3. *Edit › Preferences… › Scripting*: set the scripts folder to the unzipped `scripts` folder, then *Apply and Close*.
-4. Open the *Scripts Manager* view. You should see `Architecture Landscape` (with `Create`, `Check` and `Registers`) and `lib`.
+4. Open the *Scripts Manager* view. You should see `Architecture Landscape` (with `Create`, `Check` and `Registers`) and `lib`, at the same level.
+
+<!-- screenshot: Scripts Manager with Architecture Landscape and lib at the same level -->
 
 Keep `lib` next to `Architecture Landscape`: every script loads its libraries from there.
 
