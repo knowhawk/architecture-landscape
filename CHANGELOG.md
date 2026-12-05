@@ -2,7 +2,7 @@
 
 All notable changes to the Architecture Landscape template are documented here. Versions follow [Semantic Versioning](https://semver.org/), applied to what an instance depends on: see the [versioning policy](docs/user-guide/09-updating.md#97-versioning-policy). 0.x releases were initial development.
 
-## [1.0] – unreleased
+## [1.0] – 2026-12-05
 
 ### Added
 - User guide: section 9.7 *Versioning policy* (what makes a major, minor or patch release; stable identifiers; deprecation before removal); section 6.9 *Properties of your organisation*; personal access token settings for GitHub, Azure DevOps and GitLab (4.4).
