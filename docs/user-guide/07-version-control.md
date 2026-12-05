@@ -39,7 +39,7 @@ All commands are in the context menu of the model in the Models Tree (*Collabora
 4. **Record your work.** *Collaboration › Commit Changes…*, with a short message in English describing what changed (for example `Add self-service kiosks to Reader Services (CR-042)`). Commit often.
 5. **Share it.** *Collaboration › Publish Changes…* sends your commits to the remote repository. The branch then appears on the platform.
 
-<!-- screenshot: Branches view with main and change/CR-042 -->
+![Branches view: change/CR-042 is the current branch, not yet published](../assets/images/user-guide/07-branches.png)
 
 > **Refresh or merge?** *Refresh Model* updates the **current** branch with what has been published on that same branch (by you from another computer, or by a colleague). To bring into your branch the changes merged into `main` in the meantime, switch to your branch, run *Refresh Model*, then in the *Branches* view right-click `main` and choose *Merge Branch into Current Branch…*.
 >

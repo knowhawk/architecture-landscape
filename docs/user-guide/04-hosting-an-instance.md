@@ -25,7 +25,7 @@ The template is published on GitHub, but your instance can live on any Git hosti
 3. *Collaboration › Commit Changes…* records the first version.
 4. *Collaboration › Publish Changes…* sends it to the remote repository: give its HTTPS address and authenticate with a **personal access token** (see 4.4). coArchi creates the branch `main` on the platform.
 
-<!-- screenshot: Collaboration menu of coArchi -->
+![Collaboration menu of coArchi on a model not yet in the workspace](../assets/images/user-guide/04-collaboration-menu.png)
 
 From now on, work on branches ([chapter 7](07-version-control.md)): *Collaboration › Show in Branches* lists them, *Refresh Model* fetches the changes of others, *Publish Changes…* sends yours.
 

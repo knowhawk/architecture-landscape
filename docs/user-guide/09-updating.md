@@ -28,7 +28,7 @@ Update one release at a time, in order. Jumping several releases should work, be
    - leave **Update model information and top-level folders** unticked, otherwise the name and the properties of your model are replaced by those of the template.
 5. Run the import.
 
-<!-- screenshot: import options -->
+![Import options: Update existing objects and folders ticked, Update model information and top-level folders unticked](../assets/images/user-guide/09-import-options.png)
 
 Archi merges the objects by identifier: an object of the release that already exists in your instance is updated, a new one is added, and nothing is duplicated. The import **never deletes**: objects that the release removed stay in your instance until you delete them (section 9.3, *What a release removes*). Guide diagrams are replaced by those of the release, including connections removed or objects moved by the release (checked from 0.5 to 0.6).
 
