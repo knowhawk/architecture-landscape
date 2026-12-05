@@ -9,7 +9,7 @@ permalink: /user-guide/
 
 This guide explains how to use the **Architecture Landscape** template to build and maintain the architecture landscape of an enterprise with [Archi](https://www.archimatetool.com/). It is the detailed reference; the view **0 Read Me** inside the model is the short reminder, and the [README](https://github.com/knowhawk/architecture-landscape#readme) is the entry point of the repository.
 
-The guide applies to template version **0.9** and later.
+The guide applies to template version **1.0** and later.
 
 ## Who should read it
 
@@ -31,7 +31,7 @@ You are expected to know Archi and the ArchiMate language. The guide does not te
 | 6 | [Properties](06-properties.md) | record lifecycle, states, attributes, standards… |
 | 7 | [Version control](07-version-control.md) | work with branches, pull requests and baselines |
 | 8 | [Scripts](08-scripts.md) | create views, check your model or produce registers with jArchi |
-| 9 | [Updating to a new release](09-updating.md) | move your instance to a new version of the template |
+| 9 | [Updating to a new release](09-updating.md) | move your instance to a new version of the template, or want to know what a version number promises |
 | 10 | [Troubleshooting](10-troubleshooting.md) | meet a problem |
 | A | [Structure of the model](appendix-structure.md) | look for a folder or a view |
 

@@ -28,9 +28,9 @@ Update one release at a time, in order. Jumping several releases should work, be
    - leave **Update model information and top-level folders** unticked, otherwise the name and the properties of your model are replaced by those of the template.
 5. Run the import.
 
-<!-- screenshot: import options -->
+![Import options: Update existing objects and folders ticked, Update model information and top-level folders unticked](../assets/images/user-guide/09-import-options.png)
 
-Archi merges the objects by identifier: an object of the release that already exists in your instance is updated, a new one is added, and nothing is duplicated. Guide diagrams are replaced by those of the release, including connections removed or objects moved by the release (checked from 0.5 to 0.6).
+Archi merges the objects by identifier: an object of the release that already exists in your instance is updated, a new one is added, and nothing is duplicated. The import **never deletes**: objects that the release removed stay in your instance until you delete them (section 9.3, *What a release removes*). Guide diagrams are replaced by those of the release, including connections removed or objects moved by the release (checked from 0.5 to 0.6).
 
 ## 9.3 Check the result
 
@@ -87,3 +87,46 @@ Commit, publish and open a pull request titled `Update the template to <version>
 | | Objects that the release removed from the template: delete them by hand (see *What a release removes*) |
 
 Because the import replaces the Reference Libraries, any change you made to them in your instance is lost. This is why they are never modified in an instance ([chapter 2](02-concepts.md)).
+
+## 9.7 Versioning policy
+
+From 1.0, the version number of the template tells you what an update asks of your instance. It follows [Semantic Versioning](https://semver.org/), applied to what an instance depends on.
+
+### What an instance depends on
+
+| | Item | Why it matters |
+|---|---|---|
+| 1 | The **identifiers** of the objects and folders of the template | The import merges objects by identifier (9.2). |
+| 2 | The **specialisations**, by name and concept type | Archi matches them by name and type (9.6). |
+| 3 | The **folders** of the Architecture Repositories zone and the view folders | Your content is stored there; *Tidy Folders* and *Check Conventions* use them. |
+| 4 | The **property keys** and their **allowed values** | Your content carries them; *Check Properties* checks them. |
+| 5 | The rules checked as **errors** by the scripts | An error blocks the pull request. |
+| 6 | The **release files** and the import procedure | This chapter relies on them. |
+
+### Major, minor and patch releases
+
+| Release | When | Examples |
+|---|---|---|
+| **Major** (2.0) | An item above is removed, renamed or changes meaning: your instance needs a manual migration. | Removing or renaming a specialisation; changing the concept type of a specialisation; removing a property key or an allowed value; moving or renaming a folder of the Architecture Repositories zone; moving to a new major version of ArchiMate. |
+| **Minor** (1.1) | The template is extended; content that was valid stays valid. | New specialisation, reference element, guide or concern; new optional property or value; new folder; new script; new warning; a guide rule made optional; a deprecation (below). |
+| **Patch** (1.1.1) | Nothing above changes. | Corrections of documentation, of the view **0 Read Me** or of the layout of guide views; a script fix that adds no error. |
+
+A new **error** in a check is a minor change when it enforces a rule already written in this guide or in the view **0 Read Me**: the content it reports was already not conform. Any other new error is a major change.
+
+### Identifiers
+
+- The identifier of an object or folder of the template never changes while the object exists, across major releases too.
+- The identifier of a removed object is never reused.
+- Update one release at a time, in order (section 9.1), and follow the *Notes* of each release in the CHANGELOG.
+
+### Deprecation and removal
+
+- Nothing is removed without notice. An object to be removed is first **deprecated** in a minor release: it stays in the template, the CHANGELOG lists it under *Deprecated* with its replacement, and its documentation starts with *Deprecated in 1.x: use … instead. Removed in 2.0.*
+- It is **removed** only in the next major release: the CHANGELOG lists it under *Removed*, and section 9.3 gives the migration steps.
+- A specialisation has no documentation in Archi: its deprecation is announced in the CHANGELOG and in this guide only.
+
+### Version numbers and files
+
+- The model property `Template Version` holds the version of the release: `1.1` for a major or minor release, `1.1.1` for a patch.
+- Every release, patches included, provides the three files of [section 1.5](01-introduction.md), all with the same version number.
+- Only the latest release is maintained: corrections are not brought back to earlier releases.

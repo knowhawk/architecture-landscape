@@ -54,7 +54,7 @@ Each release of the template, on the [releases page](https://github.com/knowhawk
 | `Architecture_Landscape_<version>.architemplate` | An Archi template to start a **stand-alone model**. Archi gives every object a new identifier: the model cannot be updated by import later. |
 | `Architecture_Landscape_<version>_scripts.zip` | The jArchi scripts and the tools (MIT licence). |
 
-Versions 0.x are initial development. Version 1.0 will be reached when the grid in scope, the landscape, the documentation and the validation by an example model are complete. The [CHANGELOG](https://github.com/knowhawk/architecture-landscape/blob/main/CHANGELOG.md) lists the changes of each release.
+From 1.0, the version number tells you what an update asks of your instance: a major release (2.0) may need a manual migration, a minor release (1.1) only adds, a patch (1.1.1) only corrects ([chapter 9](09-updating.md), section 9.7). The [CHANGELOG](https://github.com/knowhawk/architecture-landscape/blob/main/CHANGELOG.md) lists the changes of each release.
 
 ## 1.6 Licences
 

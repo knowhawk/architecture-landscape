@@ -20,12 +20,12 @@ The template is published on GitHub, but your instance can live on any Git hosti
 
 ## 4.2 Share the instance with coArchi
 
-1. Create an **empty** repository on your platform (no README, no licence file) and copy its HTTPS address.
+1. Create an **empty** repository on your platform and copy its HTTPS address. Do not let the platform add any file (README, `.gitignore`, licence): leave these options off in the creation form and, on Azure DevOps, do not click *Initialize* on the page of the empty repository. A repository that already has a commit makes the first *Publish Changes…* fail (see [chapter 10](10-troubleshooting.md), section 10.4).
 2. In Archi, right-click your instance in the Models Tree, then *Collaboration › Add Model to Workspace…*. coArchi adds the model to its local workspace, as `model.archimate`, on the branch `main`.
 3. *Collaboration › Commit Changes…* records the first version.
 4. *Collaboration › Publish Changes…* sends it to the remote repository: give its HTTPS address and authenticate with a **personal access token** (see 4.4). coArchi creates the branch `main` on the platform.
 
-<!-- screenshot: Collaboration menu of coArchi -->
+![Collaboration menu of coArchi on a model not yet in the workspace](../assets/images/user-guide/04-collaboration-menu.png)
 
 From now on, work on branches ([chapter 7](07-version-control.md)): *Collaboration › Show in Branches* lists them, *Refresh Model* fetches the changes of others, *Publish Changes…* sends yours.
 
@@ -43,10 +43,16 @@ Menu names change with the versions of the platforms: check the documentation of
 
 ## 4.4 Authentication
 
-coArchi connects to the repository over HTTPS with a **personal access token** (PAT) instead of your password.
+coArchi connects to the repository over HTTPS. When it asks for credentials, enter your user name on the platform and, as password, a **personal access token** (PAT).
 
-- Give the token only the rights it needs: read and write access to the content of this repository.
-- Give it an expiry date, and renew it before it expires.
+| Platform | Where to create the token | Settings |
+|---|---|---|
+| GitHub | *Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token* | *Resource owner*: the account or organisation that owns the repository. *Repository access*: *Only select repositories*, this repository only. *Repository permissions*: *Contents* = *Read and write*. |
+| Azure DevOps | *User settings › Personal access tokens › New Token* | *Organization*: the organisation of the repository. *Scopes*: *Custom defined*, *Code* = *Read & write*. |
+| GitLab | *User settings › Personal access tokens › Add new token* | Legacy token: scope `write_repository` (includes read access). Fine-grained token: resource *Code*, permission *Push*, on the project of the repository. |
+
+- Give the token an expiry date, and renew it before it expires.
+- On GitHub, an organisation may require its owners to approve a fine-grained token before it can reach the organisation's repositories.
 - Never write the token in the model, in a file of the repository or in a pull request.
 - When a token leaks or is no longer used, revoke it on the platform.
 
@@ -60,7 +66,7 @@ The template's repository has a pull request template, `.github/pull_request_tem
 | Azure DevOps Repos | `.azuredevops/pull_request_template.md` |
 | GitLab | `.gitlab/merge_request_templates/Default.md` |
 
-The file must be on the default branch (`main`). Add it through a first pull request.
+The file must be on the default branch (`main`). Add it through a first pull request. coArchi accepts these platform folders in the repository next to the model (tested with `.github/` and `.azuredevops/`).
 
 ## 4.6 Keep the attribution
 

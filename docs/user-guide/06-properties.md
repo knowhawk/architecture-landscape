@@ -131,3 +131,11 @@ The viewpoint A8 shows the elements with their standards (label `${property:Stan
 | `Readiness Level` on Milestones only; `Protocol` and `Standard` on Flow relationships only | *Check Properties* |
 | `Architecture Status` values, on Architecture Work Products only | *Check Properties* |
 | Numbered keys, values that look like lists | *Check Properties* (warnings) |
+
+## 6.9 Properties of your organisation
+
+You may add your own properties, for example a link to the configuration management database: `CMDB Link` = `https://cmdb.example.org/ci/12345`. The checks ignore them.
+
+- Do not reuse a key name of the template.
+- Do not end a key with a number: *Check Properties* reports `Standard 2` as a numbered key.
+- Set them only on the content of the Architecture Repositories, never on objects of the Reference Libraries: the Reference Libraries are not modified in an instance ([chapter 9](09-updating.md), section 9.6).

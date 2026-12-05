@@ -4,7 +4,7 @@ An Archi template of an enterprise architecture landscape, inspired by the **NAT
 
 It is an original work: NAF and ArchiMate are its two sources of inspiration, not standards it claims to comply with. Every borrowing is cited (document and section) and every deviation is documented.
 
-> Status: **0.9** (release candidate). The NAF grid in scope is complete, jArchi scripts are provided, a user guide and three presentations document the template, also published as a [website](https://knowhawk.github.io/architecture-landscape/), and the steps Establish Architecture Landscape and Architecture Vision have been modelled with it on a fictitious example. See [CHANGELOG.md](CHANGELOG.md).
+> Status: **1.0**. The NAF grid in scope is complete, jArchi scripts are provided, a user guide and three presentations document the template, also published as a [website](https://knowhawk.github.io/architecture-landscape/), and the steps Establish Architecture Landscape and Architecture Vision have been modelled with it on a fictitious example. From 1.0, releases follow a [versioning policy](docs/user-guide/09-updating.md#97-versioning-policy). See [CHANGELOG.md](CHANGELOG.md).
 
 ## What it contains
 
@@ -55,7 +55,9 @@ To put your instance under version control, share it with coArchi (Archi's colla
 
 ### Updating the Reference Libraries of an instance
 
-On a dedicated branch of your instance: **File › Import › Another Model…** with the `.archimate` of the new release (Archi cannot import an `.architemplate`), option **Update existing objects and folders** only. Then set the model property *Template Version* by hand, run the Validator and merge. This works only for instances created from an `.archimate` file of a release. Details, including folders renamed by a release, are in [Updating to a new release](docs/user-guide/09-updating.md).
+On a dedicated branch of your instance: **File › Import › Another Model…** with the `.archimate` of the new release (Archi cannot import an `.architemplate`), option **Update existing objects and folders** only. Then set the model property *Template Version* by hand, run the Validator and merge. This works only for instances created from an `.archimate` file of a release. The import never deletes: objects removed by a release are deleted by hand, as its CHANGELOG notes explain. Details, including folders renamed by a release, are in [Updating to a new release](docs/user-guide/09-updating.md).
+
+From 1.0, versions follow a [versioning policy](docs/user-guide/09-updating.md#97-versioning-policy): a major release may need a manual migration, a minor release only adds, a patch only corrects, and nothing is removed without a deprecation in an earlier minor release.
 
 `tools/compare_ids.py` checks that an instance shares the identifiers of a release (see [tools/README.md](tools/README.md)).
 

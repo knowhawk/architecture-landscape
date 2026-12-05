@@ -29,7 +29,7 @@ Download the files from the [releases page](https://github.com/knowhawk/architec
    - keep `Template Name`, `Template Version`, `Framework` and `License` as they are.
 4. Save.
 
-<!-- screenshot: model properties of a new instance -->
+![Properties of a new instance: Template Name, Template Version, Framework, Organization, Model Owner and License](../assets/images/user-guide/03-model-properties.png)
 
 If you will work with others or keep a history, put the instance under version control now ([chapter 4](04-hosting-an-instance.md)).
 
@@ -47,7 +47,9 @@ The scripts need the jArchi plug-in (version 1.12 or later).
 1. If jArchi is not installed: *Help › Manage Plug-ins…*, install jArchi, then restart Archi.
 2. Unzip `Architecture_Landscape_<version>_scripts.zip` in a folder of your choice. It contains `scripts/` and `tools/`.
 3. *Edit › Preferences… › Scripting*: set the scripts folder to the unzipped `scripts` folder, then *Apply and Close*.
-4. Open the *Scripts Manager* view. You should see `Architecture Landscape` (with `Create`, `Check` and `Registers`) and `lib`.
+4. Open the *Scripts Manager* view. You should see `Architecture Landscape` (with `Create`, `Check` and `Registers`) and `lib`, at the same level, with the licence and the README of the scripts. If you see `Check`, `Create` and `Registers` at the top, the scripts folder is one level too low: select the `scripts` folder itself.
+
+![Scripts Manager: Architecture Landscape and lib at the same level](../assets/images/user-guide/03-scripts-manager.png)
 
 Keep `lib` next to `Architecture Landscape`: every script loads its libraries from there.
 
@@ -73,12 +75,12 @@ The script creates the empty view `C1 Library Capabilities` in `Views / 1 Enterp
 ### Model some content
 
 1. From the palette, add three Capabilities to the view: `Lending`, `Collection Management` and `Reader Registration`.
-2. In the Models Tree, Archi creates them at the root of the folder `Strategy`. Move them to `Strategy / Architecture Repositories / Capabilities`.
+2. In the Models Tree, Archi creates them at the root of the folder `Strategy`. Run *Create › Tidy Folders*: it moves them to `Strategy / Architecture Repositories / Capabilities`.
 3. Give each element a short documentation.
 
 > Archi always creates new elements at the root of their type folder. Move them into the `Architecture Repositories` zone, in the folder of their type (and of their specialisation, where there is a sub-folder for it). [Chapter 5](05-modelling.md) gives the rules.
 
-<!-- screenshot: view C1 Library Capabilities with three capabilities -->
+![View C1 Library Capabilities with three capabilities, stored in Strategy / Architecture Repositories / Capabilities](../assets/images/user-guide/03-c1-view.png)
 
 ### Check
 

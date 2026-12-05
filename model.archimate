@@ -7938,8 +7938,8 @@ Views follow the same rules as in 1 Enterprise (naming, creation from the guides
     <documentation>All views: Read Me, Reference Libraries (metamodels, NAF Viewpoint Guides), then the enterprise's views by architecture level and NAF grid row.</documentation>
     <element xsi:type="archimate:ArchimateDiagramModel" name="0 Read Me" id="id-b6843976d1d64da3b66d833d8a5c3ee4">
       <child xsi:type="archimate:Note" id="id-3a3fa577037b42a69b7d83975d52a9ee" textAlignment="1">
-        <bounds x="20" y="20" width="900" height="2500"/>
-        <content>READ ME - ARCHITECTURE LANDSCAPE (template v0.9)
+        <bounds x="20" y="20" width="900" height="2700"/>
+        <content>READ ME - ARCHITECTURE LANDSCAPE (template v1.0)
 
 1. PURPOSE
 This model is the architecture landscape of an enterprise. It is inspired by the NATO Architecture Framework (NAF) v4.1 for method and structure, and modelled in ArchiMate 3.2 with Archi. It is an original work, published under CC BY 4.0; NAF concepts remain the property of NATO, ArchiMate is a registered trademark of The Open Group. The template contains no example content.
@@ -8004,14 +8004,16 @@ The Reference Libraries are not modified in an instance. To update them, on a de
 - File > Import > Another Model, select Architecture_Landscape_&lt;version>.archimate of the new release (Archi cannot import an .architemplate);
 - tick &quot;Update existing objects and folders&quot; only; leave &quot;Update model information and top-level folders&quot; unticked, otherwise the model name and properties of the instance are overwritten;
 - objects are merged by identifier (synchronized or added, no duplicate); this works only for an instance created from an .archimate file of a release (section 3);
+- the import adds and updates objects but never deletes them: when a release removes objects, delete them by hand as its CHANGELOG notes explain (user guide, section 9.3);
 - set the model property Template Version to the new release by hand, run the Validator and Check > Run All Checks, then merge through a pull request.
+Versions: a patch only corrects, a minor release only adds, and only a major release may need a migration, announced by a deprecation in an earlier minor release (user guide, section 9.7).
 </content>
       </child>
       <documentation>How to use the Architecture Landscape template.</documentation>
     </element>
   </folder>
   <property key="Template Name" value="Architecture Landscape"/>
-  <property key="Template Version" value="0.9"/>
+  <property key="Template Version" value="1.0"/>
   <property key="Framework" value="NAF v4.1 / ArchiMate 3.2"/>
   <property key="Organization" value="&lt;Organization>"/>
   <property key="Model Owner" value="&lt;Name>"/>
